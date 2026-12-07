@@ -1,4 +1,4 @@
-# Hyperspeed SDK `V1.0.0`
+# Hyperspeed SDK `V1.4.10`
 
 Javascript client library for the Hyperspeed API.
 

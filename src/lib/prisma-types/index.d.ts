@@ -6508,6 +6508,8 @@ export namespace Prisma {
     organization_id: number | null
     author_id: number | null
     featured: boolean | null
+    published_at: Date | null
+    scheduled_at: Date | null
   }
 
   export type ContentMaxAggregateOutputType = {
@@ -6525,6 +6527,8 @@ export namespace Prisma {
     organization_id: number | null
     author_id: number | null
     featured: boolean | null
+    published_at: Date | null
+    scheduled_at: Date | null
   }
 
   export type ContentCountAggregateOutputType = {
@@ -6544,6 +6548,8 @@ export namespace Prisma {
     organization_id: number
     author_id: number
     featured: number
+    published_at: number
+    scheduled_at: number
     content_category: number
     _all: number
   }
@@ -6578,6 +6584,8 @@ export namespace Prisma {
     organization_id?: true
     author_id?: true
     featured?: true
+    published_at?: true
+    scheduled_at?: true
   }
 
   export type ContentMaxAggregateInputType = {
@@ -6595,6 +6603,8 @@ export namespace Prisma {
     organization_id?: true
     author_id?: true
     featured?: true
+    published_at?: true
+    scheduled_at?: true
   }
 
   export type ContentCountAggregateInputType = {
@@ -6614,6 +6624,8 @@ export namespace Prisma {
     organization_id?: true
     author_id?: true
     featured?: true
+    published_at?: true
+    scheduled_at?: true
     content_category?: true
     _all?: true
   }
@@ -6721,6 +6733,8 @@ export namespace Prisma {
     organization_id: number | null
     author_id: number | null
     featured: boolean
+    published_at: Date | null
+    scheduled_at: Date | null
     content_category: string[]
     _count: ContentCountAggregateOutputType | null
     _avg: ContentAvgAggregateOutputType | null
@@ -6760,6 +6774,8 @@ export namespace Prisma {
     organization_id?: boolean
     author_id?: boolean
     featured?: boolean
+    published_at?: boolean
+    scheduled_at?: boolean
     content_category?: boolean
     comments?: boolean | Content$commentsArgs<ExtArgs>
     author?: boolean | Content$authorArgs<ExtArgs>
@@ -6787,6 +6803,8 @@ export namespace Prisma {
     organization_id?: boolean
     author_id?: boolean
     featured?: boolean
+    published_at?: boolean
+    scheduled_at?: boolean
     content_category?: boolean
     author?: boolean | Content$authorArgs<ExtArgs>
     collection?: boolean | CollectionDefaultArgs<ExtArgs>
@@ -6810,6 +6828,8 @@ export namespace Prisma {
     organization_id?: boolean
     author_id?: boolean
     featured?: boolean
+    published_at?: boolean
+    scheduled_at?: boolean
     content_category?: boolean
   }
 
@@ -6855,6 +6875,8 @@ export namespace Prisma {
       organization_id: number | null
       author_id: number | null
       featured: boolean
+      published_at: Date | null
+      scheduled_at: Date | null
       content_category: string[]
     }, ExtArgs["result"]["content"]>
     composites: {}
@@ -7271,6 +7293,8 @@ export namespace Prisma {
     readonly organization_id: FieldRef<"Content", 'Int'>
     readonly author_id: FieldRef<"Content", 'Int'>
     readonly featured: FieldRef<"Content", 'Boolean'>
+    readonly published_at: FieldRef<"Content", 'DateTime'>
+    readonly scheduled_at: FieldRef<"Content", 'DateTime'>
     readonly content_category: FieldRef<"Content", 'String[]'>
   }
     
@@ -36514,6 +36538,8 @@ export namespace Prisma {
     organization_id: 'organization_id',
     author_id: 'author_id',
     featured: 'featured',
+    published_at: 'published_at',
+    scheduled_at: 'scheduled_at',
     content_category: 'content_category'
   };
 
@@ -37320,6 +37346,8 @@ export namespace Prisma {
     organization_id?: IntNullableFilter<"Content"> | number | null
     author_id?: IntNullableFilter<"Content"> | number | null
     featured?: BoolFilter<"Content"> | boolean
+    published_at?: DateTimeNullableFilter<"Content"> | Date | string | null
+    scheduled_at?: DateTimeNullableFilter<"Content"> | Date | string | null
     content_category?: StringNullableListFilter<"Content">
     comments?: CommentListRelationFilter
     author?: XOR<AuthorNullableRelationFilter, authorWhereInput> | null
@@ -37346,6 +37374,8 @@ export namespace Prisma {
     organization_id?: SortOrderInput | SortOrder
     author_id?: SortOrderInput | SortOrder
     featured?: SortOrder
+    published_at?: SortOrderInput | SortOrder
+    scheduled_at?: SortOrderInput | SortOrder
     content_category?: SortOrder
     comments?: CommentOrderByRelationAggregateInput
     author?: authorOrderByWithRelationInput
@@ -37376,6 +37406,8 @@ export namespace Prisma {
     organization_id?: IntNullableFilter<"Content"> | number | null
     author_id?: IntNullableFilter<"Content"> | number | null
     featured?: BoolFilter<"Content"> | boolean
+    published_at?: DateTimeNullableFilter<"Content"> | Date | string | null
+    scheduled_at?: DateTimeNullableFilter<"Content"> | Date | string | null
     content_category?: StringNullableListFilter<"Content">
     comments?: CommentListRelationFilter
     author?: XOR<AuthorNullableRelationFilter, authorWhereInput> | null
@@ -37402,6 +37434,8 @@ export namespace Prisma {
     organization_id?: SortOrderInput | SortOrder
     author_id?: SortOrderInput | SortOrder
     featured?: SortOrder
+    published_at?: SortOrderInput | SortOrder
+    scheduled_at?: SortOrderInput | SortOrder
     content_category?: SortOrder
     _count?: ContentCountOrderByAggregateInput
     _avg?: ContentAvgOrderByAggregateInput
@@ -37430,6 +37464,8 @@ export namespace Prisma {
     organization_id?: IntNullableWithAggregatesFilter<"Content"> | number | null
     author_id?: IntNullableWithAggregatesFilter<"Content"> | number | null
     featured?: BoolWithAggregatesFilter<"Content"> | boolean
+    published_at?: DateTimeNullableWithAggregatesFilter<"Content"> | Date | string | null
+    scheduled_at?: DateTimeNullableWithAggregatesFilter<"Content"> | Date | string | null
     content_category?: StringNullableListFilter<"Content">
   }
 
@@ -39944,6 +39980,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     author?: authorCreateNestedOneWithoutContentInput
@@ -39970,6 +40008,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
@@ -39989,6 +40029,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     author?: authorUpdateOneWithoutContentNestedInput
@@ -40015,6 +40057,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
@@ -40038,6 +40082,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
   }
 
@@ -40054,6 +40100,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 
@@ -40074,6 +40122,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 
@@ -42793,6 +42843,17 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -42853,6 +42914,8 @@ export namespace Prisma {
     organization_id?: SortOrder
     author_id?: SortOrder
     featured?: SortOrder
+    published_at?: SortOrder
+    scheduled_at?: SortOrder
     content_category?: SortOrder
   }
 
@@ -42878,6 +42941,8 @@ export namespace Prisma {
     organization_id?: SortOrder
     author_id?: SortOrder
     featured?: SortOrder
+    published_at?: SortOrder
+    scheduled_at?: SortOrder
   }
 
   export type ContentMinOrderByAggregateInput = {
@@ -42895,6 +42960,8 @@ export namespace Prisma {
     organization_id?: SortOrder
     author_id?: SortOrder
     featured?: SortOrder
+    published_at?: SortOrder
+    scheduled_at?: SortOrder
   }
 
   export type ContentSumOrderByAggregateInput = {
@@ -42927,6 +42994,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedJsonFilter<$PrismaModel>
     _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type Enumfield_typeFilter<$PrismaModel = never> = {
@@ -44163,17 +44244,6 @@ export namespace Prisma {
     run_id?: SortOrder
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type UsageNullableRelationFilter = {
     is?: UsageWhereInput | null
     isNot?: UsageWhereInput | null
@@ -44225,20 +44295,6 @@ export namespace Prisma {
     last_error?: SortOrder
     model?: SortOrder
     instructions?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type ImageGenerationBillingCountOrderByAggregateInput = {
@@ -45087,6 +45143,10 @@ export namespace Prisma {
     create?: XOR<CategoryCreateWithoutContentsInput, CategoryUncheckedCreateWithoutContentsInput> | CategoryCreateWithoutContentsInput[] | CategoryUncheckedCreateWithoutContentsInput[]
     connectOrCreate?: CategoryCreateOrConnectWithoutContentsInput | CategoryCreateOrConnectWithoutContentsInput[]
     connect?: CategoryWhereUniqueInput | CategoryWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type ContentUpdatecontent_categoryInput = {
@@ -46975,10 +47035,6 @@ export namespace Prisma {
     connect?: UsageWhereUniqueInput
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type ThreadUpdateOneRequiredWithoutRunsNestedInput = {
     create?: XOR<ThreadCreateWithoutRunsInput, ThreadUncheckedCreateWithoutRunsInput>
     connectOrCreate?: ThreadCreateOrConnectWithoutRunsInput
@@ -47733,6 +47789,17 @@ export namespace Prisma {
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
   export type NestedJsonFilter<$PrismaModel = never> = 
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -47754,6 +47821,20 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumfield_typeFilter<$PrismaModel = never> = {
@@ -47809,31 +47890,6 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type CategoryCreateWithoutCollectionInput = {
@@ -47982,6 +48038,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     author?: authorCreateNestedOneWithoutContentInput
@@ -48006,6 +48064,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
@@ -48296,6 +48356,8 @@ export namespace Prisma {
     organization_id?: IntNullableFilter<"Content"> | number | null
     author_id?: IntNullableFilter<"Content"> | number | null
     featured?: BoolFilter<"Content"> | boolean
+    published_at?: DateTimeNullableFilter<"Content"> | Date | string | null
+    scheduled_at?: DateTimeNullableFilter<"Content"> | Date | string | null
     content_category?: StringNullableListFilter<"Content">
   }
 
@@ -48626,6 +48688,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     author?: authorCreateNestedOneWithoutContentInput
@@ -48651,6 +48715,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
@@ -49797,6 +49863,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     collection: CollectionCreateNestedOneWithoutContentsInput
@@ -49821,6 +49889,8 @@ export namespace Prisma {
     comments_enabled?: boolean
     organization_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
@@ -50245,6 +50315,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     author?: authorCreateNestedOneWithoutContentInput
     collection: CollectionCreateNestedOneWithoutContentsInput
@@ -50270,6 +50342,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
@@ -50471,6 +50545,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     author?: authorUpdateOneWithoutContentNestedInput
     collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
@@ -50496,6 +50572,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
@@ -50826,6 +50904,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     author?: authorCreateNestedOneWithoutContentInput
@@ -50851,6 +50931,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
@@ -50907,6 +50989,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     author?: authorUpdateOneWithoutContentNestedInput
@@ -50932,6 +51016,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
@@ -51753,6 +51839,8 @@ export namespace Prisma {
     title?: string | null
     comments_enabled?: boolean
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentCreateNestedManyWithoutContentInput
     author?: authorCreateNestedOneWithoutContentInput
@@ -51777,6 +51865,8 @@ export namespace Prisma {
     comments_enabled?: boolean
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
@@ -57243,6 +57333,8 @@ export namespace Prisma {
     organization_id?: number | null
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
   }
 
@@ -57338,6 +57430,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     author?: authorUpdateOneWithoutContentNestedInput
@@ -57362,6 +57456,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
@@ -57384,6 +57480,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 
@@ -57567,6 +57665,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     author?: authorUpdateOneWithoutContentNestedInput
@@ -57592,6 +57692,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
@@ -57614,6 +57716,8 @@ export namespace Prisma {
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 
@@ -57752,6 +57856,8 @@ export namespace Prisma {
     comments_enabled?: boolean
     organization_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
   }
 
@@ -57776,6 +57882,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
@@ -57800,6 +57908,8 @@ export namespace Prisma {
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
@@ -57822,6 +57932,8 @@ export namespace Prisma {
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     organization_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 
@@ -58099,6 +58211,8 @@ export namespace Prisma {
     comments_enabled?: boolean
     author_id?: number | null
     featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
     content_category?: ContentCreatecontent_categoryInput | string[]
   }
 
@@ -58468,6 +58582,8 @@ export namespace Prisma {
     title?: NullableStringFieldUpdateOperationsInput | string | null
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUpdateManyWithoutContentNestedInput
     author?: authorUpdateOneWithoutContentNestedInput
@@ -58492,6 +58608,8 @@ export namespace Prisma {
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
@@ -58514,6 +58632,8 @@ export namespace Prisma {
     comments_enabled?: BoolFieldUpdateOperationsInput | boolean
     author_id?: NullableIntFieldUpdateOperationsInput | number | null
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
   }
 

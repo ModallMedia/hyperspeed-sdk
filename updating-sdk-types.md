@@ -47,7 +47,7 @@ fields or models) and the SDK needs to see those changes:
 
 Once the vendored types are updated and committed:
 
-1. Bump the version in `package.json` (e.g. `npm version patch`).
+1. Bump the version in `package.json` (e.g. `npm version patch --no-git-tag-version`).
 2. Run `npm run build`. This builds `dist/`, and the `postbuild` script
    publishes the package automatically via `npm publish` — there's no
    separate publish step.
