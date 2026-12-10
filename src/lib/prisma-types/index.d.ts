@@ -29,6 +29,11 @@ export type Category = $Result.DefaultSelection<Prisma.$CategoryPayload>
  */
 export type Content = $Result.DefaultSelection<Prisma.$ContentPayload>
 /**
+ * Model ContentVersion
+ * 
+ */
+export type ContentVersion = $Result.DefaultSelection<Prisma.$ContentVersionPayload>
+/**
  * Model form_field
  * 
  */
@@ -148,6 +153,11 @@ export type Media = $Result.DefaultSelection<Prisma.$MediaPayload>
  * 
  */
 export type LinkPage = $Result.DefaultSelection<Prisma.$LinkPagePayload>
+/**
+ * Model redirects
+ * 
+ */
+export type redirects = $Result.DefaultSelection<Prisma.$redirectsPayload>
 /**
  * Model struct
  * 
@@ -350,6 +360,16 @@ export class PrismaClient<
     * ```
     */
   get content(): Prisma.ContentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.contentVersion`: Exposes CRUD operations for the **ContentVersion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ContentVersions
+    * const contentVersions = await prisma.contentVersion.findMany()
+    * ```
+    */
+  get contentVersion(): Prisma.ContentVersionDelegate<ExtArgs>;
 
   /**
    * `prisma.form_field`: Exposes CRUD operations for the **form_field** model.
@@ -590,6 +610,16 @@ export class PrismaClient<
     * ```
     */
   get linkPage(): Prisma.LinkPageDelegate<ExtArgs>;
+
+  /**
+   * `prisma.redirects`: Exposes CRUD operations for the **redirects** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Redirects
+    * const redirects = await prisma.redirects.findMany()
+    * ```
+    */
+  get redirects(): Prisma.redirectsDelegate<ExtArgs>;
 
   /**
    * `prisma.struct`: Exposes CRUD operations for the **struct** model.
@@ -1064,6 +1094,7 @@ export namespace Prisma {
     Collection: 'Collection',
     Category: 'Category',
     Content: 'Content',
+    ContentVersion: 'ContentVersion',
     form_field: 'form_field',
     author: 'author',
     author_social: 'author_social',
@@ -1088,6 +1119,7 @@ export namespace Prisma {
     CompletionUsage: 'CompletionUsage',
     Media: 'Media',
     LinkPage: 'LinkPage',
+    redirects: 'redirects',
     struct: 'struct',
     struct_set: 'struct_set',
     struct_set_instance: 'struct_set_instance'
@@ -1106,7 +1138,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "collection" | "category" | "content" | "form_field" | "author" | "author_social" | "comment" | "field" | "contentTemplateInstance" | "template" | "templateInstance" | "users" | "organization" | "org_details" | "userOrganization" | "page" | "invoice" | "subscription" | "messages" | "thread" | "threadMessage" | "run" | "imageGenerationBilling" | "usage" | "completionUsage" | "media" | "linkPage" | "struct" | "struct_set" | "struct_set_instance"
+      modelProps: "collection" | "category" | "content" | "contentVersion" | "form_field" | "author" | "author_social" | "comment" | "field" | "contentTemplateInstance" | "template" | "templateInstance" | "users" | "organization" | "org_details" | "userOrganization" | "page" | "invoice" | "subscription" | "messages" | "thread" | "threadMessage" | "run" | "imageGenerationBilling" | "usage" | "completionUsage" | "media" | "linkPage" | "redirects" | "struct" | "struct_set" | "struct_set_instance"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1317,6 +1349,76 @@ export namespace Prisma {
           count: {
             args: Prisma.ContentCountArgs<ExtArgs>
             result: $Utils.Optional<ContentCountAggregateOutputType> | number
+          }
+        }
+      }
+      ContentVersion: {
+        payload: Prisma.$ContentVersionPayload<ExtArgs>
+        fields: Prisma.ContentVersionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ContentVersionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ContentVersionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          findFirst: {
+            args: Prisma.ContentVersionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ContentVersionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          findMany: {
+            args: Prisma.ContentVersionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>[]
+          }
+          create: {
+            args: Prisma.ContentVersionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          createMany: {
+            args: Prisma.ContentVersionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ContentVersionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>[]
+          }
+          delete: {
+            args: Prisma.ContentVersionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          update: {
+            args: Prisma.ContentVersionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ContentVersionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ContentVersionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ContentVersionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContentVersionPayload>
+          }
+          aggregate: {
+            args: Prisma.ContentVersionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateContentVersion>
+          }
+          groupBy: {
+            args: Prisma.ContentVersionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ContentVersionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ContentVersionCountArgs<ExtArgs>
+            result: $Utils.Optional<ContentVersionCountAggregateOutputType> | number
           }
         }
       }
@@ -3000,6 +3102,76 @@ export namespace Prisma {
           }
         }
       }
+      redirects: {
+        payload: Prisma.$redirectsPayload<ExtArgs>
+        fields: Prisma.redirectsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.redirectsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.redirectsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          findFirst: {
+            args: Prisma.redirectsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.redirectsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          findMany: {
+            args: Prisma.redirectsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>[]
+          }
+          create: {
+            args: Prisma.redirectsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          createMany: {
+            args: Prisma.redirectsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.redirectsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>[]
+          }
+          delete: {
+            args: Prisma.redirectsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          update: {
+            args: Prisma.redirectsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          deleteMany: {
+            args: Prisma.redirectsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.redirectsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.redirectsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$redirectsPayload>
+          }
+          aggregate: {
+            args: Prisma.RedirectsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRedirects>
+          }
+          groupBy: {
+            args: Prisma.redirectsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RedirectsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.redirectsCountArgs<ExtArgs>
+            result: $Utils.Optional<RedirectsCountAggregateOutputType> | number
+          }
+        }
+      }
       struct: {
         payload: Prisma.$structPayload<ExtArgs>
         fields: Prisma.structFieldRefs
@@ -3481,12 +3653,14 @@ export namespace Prisma {
     comments: number
     templateInstances: number
     content_categories: number
+    versions: number
   }
 
   export type ContentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     comments?: boolean | ContentCountOutputTypeCountCommentsArgs
     templateInstances?: boolean | ContentCountOutputTypeCountTemplateInstancesArgs
     content_categories?: boolean | ContentCountOutputTypeCountContent_categoriesArgs
+    versions?: boolean | ContentCountOutputTypeCountVersionsArgs
   }
 
   // Custom InputTypes
@@ -3519,6 +3693,13 @@ export namespace Prisma {
    */
   export type ContentCountOutputTypeCountContent_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CategoryWhereInput
+  }
+
+  /**
+   * ContentCountOutputType without action
+   */
+  export type ContentCountOutputTypeCountVersionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ContentVersionWhereInput
   }
 
 
@@ -3670,10 +3851,12 @@ export namespace Prisma {
 
   export type UsersCountOutputType = {
     organizations: number
+    redirects: number
   }
 
   export type UsersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizations?: boolean | UsersCountOutputTypeCountOrganizationsArgs
+    redirects?: boolean | UsersCountOutputTypeCountRedirectsArgs
   }
 
   // Custom InputTypes
@@ -3692,6 +3875,13 @@ export namespace Prisma {
    */
   export type UsersCountOutputTypeCountOrganizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserOrganizationWhereInput
+  }
+
+  /**
+   * UsersCountOutputType without action
+   */
+  export type UsersCountOutputTypeCountRedirectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: redirectsWhereInput
   }
 
 
@@ -3721,6 +3911,7 @@ export namespace Prisma {
     structs: number
     struct_sets: number
     struct_set_instances: number
+    redirects: number
   }
 
   export type OrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3745,6 +3936,7 @@ export namespace Prisma {
     structs?: boolean | OrganizationCountOutputTypeCountStructsArgs
     struct_sets?: boolean | OrganizationCountOutputTypeCountStruct_setsArgs
     struct_set_instances?: boolean | OrganizationCountOutputTypeCountStruct_set_instancesArgs
+    redirects?: boolean | OrganizationCountOutputTypeCountRedirectsArgs
   }
 
   // Custom InputTypes
@@ -3903,6 +4095,13 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountStruct_set_instancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: struct_set_instanceWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountRedirectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: redirectsWhereInput
   }
 
 
@@ -6783,6 +6982,7 @@ export namespace Prisma {
     organization?: boolean | Content$organizationArgs<ExtArgs>
     templateInstances?: boolean | Content$templateInstancesArgs<ExtArgs>
     content_categories?: boolean | Content$content_categoriesArgs<ExtArgs>
+    versions?: boolean | Content$versionsArgs<ExtArgs>
     _count?: boolean | ContentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["content"]>
 
@@ -6840,6 +7040,7 @@ export namespace Prisma {
     organization?: boolean | Content$organizationArgs<ExtArgs>
     templateInstances?: boolean | Content$templateInstancesArgs<ExtArgs>
     content_categories?: boolean | Content$content_categoriesArgs<ExtArgs>
+    versions?: boolean | Content$versionsArgs<ExtArgs>
     _count?: boolean | ContentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ContentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6857,6 +7058,7 @@ export namespace Prisma {
       organization: Prisma.$OrganizationPayload<ExtArgs> | null
       templateInstances: Prisma.$ContentTemplateInstancePayload<ExtArgs>[]
       content_categories: Prisma.$CategoryPayload<ExtArgs>[]
+      versions: Prisma.$ContentVersionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -7248,6 +7450,7 @@ export namespace Prisma {
     organization<T extends Content$organizationArgs<ExtArgs> = {}>(args?: Subset<T, Content$organizationArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     templateInstances<T extends Content$templateInstancesArgs<ExtArgs> = {}>(args?: Subset<T, Content$templateInstancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContentTemplateInstancePayload<ExtArgs>, T, "findMany"> | Null>
     content_categories<T extends Content$content_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, Content$content_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany"> | Null>
+    versions<T extends Content$versionsArgs<ExtArgs> = {}>(args?: Subset<T, Content$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7704,6 +7907,26 @@ export namespace Prisma {
   }
 
   /**
+   * Content.versions
+   */
+  export type Content$versionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    where?: ContentVersionWhereInput
+    orderBy?: ContentVersionOrderByWithRelationInput | ContentVersionOrderByWithRelationInput[]
+    cursor?: ContentVersionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ContentVersionScalarFieldEnum | ContentVersionScalarFieldEnum[]
+  }
+
+  /**
    * Content without action
    */
   export type ContentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7715,6 +7938,1045 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ContentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ContentVersion
+   */
+
+  export type AggregateContentVersion = {
+    _count: ContentVersionCountAggregateOutputType | null
+    _avg: ContentVersionAvgAggregateOutputType | null
+    _sum: ContentVersionSumAggregateOutputType | null
+    _min: ContentVersionMinAggregateOutputType | null
+    _max: ContentVersionMaxAggregateOutputType | null
+  }
+
+  export type ContentVersionAvgAggregateOutputType = {
+    id: number | null
+    content_id: number | null
+    author_id: number | null
+    category_ids: number | null
+  }
+
+  export type ContentVersionSumAggregateOutputType = {
+    id: number | null
+    content_id: number | null
+    author_id: number | null
+    category_ids: number[]
+  }
+
+  export type ContentVersionMinAggregateOutputType = {
+    id: number | null
+    content_id: number | null
+    created_at: Date | null
+    title: string | null
+    description: string | null
+    slug: string | null
+    featured: boolean | null
+    author_id: number | null
+  }
+
+  export type ContentVersionMaxAggregateOutputType = {
+    id: number | null
+    content_id: number | null
+    created_at: Date | null
+    title: string | null
+    description: string | null
+    slug: string | null
+    featured: boolean | null
+    author_id: number | null
+  }
+
+  export type ContentVersionCountAggregateOutputType = {
+    id: number
+    content_id: number
+    created_at: number
+    blocks: number
+    data: number
+    title: number
+    description: number
+    slug: number
+    featured: number
+    author_id: number
+    category_ids: number
+    _all: number
+  }
+
+
+  export type ContentVersionAvgAggregateInputType = {
+    id?: true
+    content_id?: true
+    author_id?: true
+    category_ids?: true
+  }
+
+  export type ContentVersionSumAggregateInputType = {
+    id?: true
+    content_id?: true
+    author_id?: true
+    category_ids?: true
+  }
+
+  export type ContentVersionMinAggregateInputType = {
+    id?: true
+    content_id?: true
+    created_at?: true
+    title?: true
+    description?: true
+    slug?: true
+    featured?: true
+    author_id?: true
+  }
+
+  export type ContentVersionMaxAggregateInputType = {
+    id?: true
+    content_id?: true
+    created_at?: true
+    title?: true
+    description?: true
+    slug?: true
+    featured?: true
+    author_id?: true
+  }
+
+  export type ContentVersionCountAggregateInputType = {
+    id?: true
+    content_id?: true
+    created_at?: true
+    blocks?: true
+    data?: true
+    title?: true
+    description?: true
+    slug?: true
+    featured?: true
+    author_id?: true
+    category_ids?: true
+    _all?: true
+  }
+
+  export type ContentVersionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ContentVersion to aggregate.
+     */
+    where?: ContentVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ContentVersions to fetch.
+     */
+    orderBy?: ContentVersionOrderByWithRelationInput | ContentVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ContentVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ContentVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ContentVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ContentVersions
+    **/
+    _count?: true | ContentVersionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ContentVersionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ContentVersionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ContentVersionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ContentVersionMaxAggregateInputType
+  }
+
+  export type GetContentVersionAggregateType<T extends ContentVersionAggregateArgs> = {
+        [P in keyof T & keyof AggregateContentVersion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateContentVersion[P]>
+      : GetScalarType<T[P], AggregateContentVersion[P]>
+  }
+
+
+
+
+  export type ContentVersionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ContentVersionWhereInput
+    orderBy?: ContentVersionOrderByWithAggregationInput | ContentVersionOrderByWithAggregationInput[]
+    by: ContentVersionScalarFieldEnum[] | ContentVersionScalarFieldEnum
+    having?: ContentVersionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ContentVersionCountAggregateInputType | true
+    _avg?: ContentVersionAvgAggregateInputType
+    _sum?: ContentVersionSumAggregateInputType
+    _min?: ContentVersionMinAggregateInputType
+    _max?: ContentVersionMaxAggregateInputType
+  }
+
+  export type ContentVersionGroupByOutputType = {
+    id: number
+    content_id: number
+    created_at: Date
+    blocks: JsonValue
+    data: JsonValue
+    title: string | null
+    description: string | null
+    slug: string
+    featured: boolean
+    author_id: number | null
+    category_ids: number[]
+    _count: ContentVersionCountAggregateOutputType | null
+    _avg: ContentVersionAvgAggregateOutputType | null
+    _sum: ContentVersionSumAggregateOutputType | null
+    _min: ContentVersionMinAggregateOutputType | null
+    _max: ContentVersionMaxAggregateOutputType | null
+  }
+
+  type GetContentVersionGroupByPayload<T extends ContentVersionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ContentVersionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ContentVersionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ContentVersionGroupByOutputType[P]>
+            : GetScalarType<T[P], ContentVersionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ContentVersionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content_id?: boolean
+    created_at?: boolean
+    blocks?: boolean
+    data?: boolean
+    title?: boolean
+    description?: boolean
+    slug?: boolean
+    featured?: boolean
+    author_id?: boolean
+    category_ids?: boolean
+    content?: boolean | ContentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["contentVersion"]>
+
+  export type ContentVersionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content_id?: boolean
+    created_at?: boolean
+    blocks?: boolean
+    data?: boolean
+    title?: boolean
+    description?: boolean
+    slug?: boolean
+    featured?: boolean
+    author_id?: boolean
+    category_ids?: boolean
+    content?: boolean | ContentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["contentVersion"]>
+
+  export type ContentVersionSelectScalar = {
+    id?: boolean
+    content_id?: boolean
+    created_at?: boolean
+    blocks?: boolean
+    data?: boolean
+    title?: boolean
+    description?: boolean
+    slug?: boolean
+    featured?: boolean
+    author_id?: boolean
+    category_ids?: boolean
+  }
+
+  export type ContentVersionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    content?: boolean | ContentDefaultArgs<ExtArgs>
+  }
+  export type ContentVersionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    content?: boolean | ContentDefaultArgs<ExtArgs>
+  }
+
+  export type $ContentVersionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ContentVersion"
+    objects: {
+      content: Prisma.$ContentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      content_id: number
+      created_at: Date
+      blocks: Prisma.JsonValue
+      data: Prisma.JsonValue
+      title: string | null
+      description: string | null
+      slug: string
+      featured: boolean
+      author_id: number | null
+      category_ids: number[]
+    }, ExtArgs["result"]["contentVersion"]>
+    composites: {}
+  }
+
+  type ContentVersionGetPayload<S extends boolean | null | undefined | ContentVersionDefaultArgs> = $Result.GetResult<Prisma.$ContentVersionPayload, S>
+
+  type ContentVersionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ContentVersionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ContentVersionCountAggregateInputType | true
+    }
+
+  export interface ContentVersionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ContentVersion'], meta: { name: 'ContentVersion' } }
+    /**
+     * Find zero or one ContentVersion that matches the filter.
+     * @param {ContentVersionFindUniqueArgs} args - Arguments to find a ContentVersion
+     * @example
+     * // Get one ContentVersion
+     * const contentVersion = await prisma.contentVersion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ContentVersionFindUniqueArgs>(args: SelectSubset<T, ContentVersionFindUniqueArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ContentVersion that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ContentVersionFindUniqueOrThrowArgs} args - Arguments to find a ContentVersion
+     * @example
+     * // Get one ContentVersion
+     * const contentVersion = await prisma.contentVersion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ContentVersionFindUniqueOrThrowArgs>(args: SelectSubset<T, ContentVersionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ContentVersion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionFindFirstArgs} args - Arguments to find a ContentVersion
+     * @example
+     * // Get one ContentVersion
+     * const contentVersion = await prisma.contentVersion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ContentVersionFindFirstArgs>(args?: SelectSubset<T, ContentVersionFindFirstArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ContentVersion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionFindFirstOrThrowArgs} args - Arguments to find a ContentVersion
+     * @example
+     * // Get one ContentVersion
+     * const contentVersion = await prisma.contentVersion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ContentVersionFindFirstOrThrowArgs>(args?: SelectSubset<T, ContentVersionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ContentVersions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ContentVersions
+     * const contentVersions = await prisma.contentVersion.findMany()
+     * 
+     * // Get first 10 ContentVersions
+     * const contentVersions = await prisma.contentVersion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const contentVersionWithIdOnly = await prisma.contentVersion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ContentVersionFindManyArgs>(args?: SelectSubset<T, ContentVersionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ContentVersion.
+     * @param {ContentVersionCreateArgs} args - Arguments to create a ContentVersion.
+     * @example
+     * // Create one ContentVersion
+     * const ContentVersion = await prisma.contentVersion.create({
+     *   data: {
+     *     // ... data to create a ContentVersion
+     *   }
+     * })
+     * 
+     */
+    create<T extends ContentVersionCreateArgs>(args: SelectSubset<T, ContentVersionCreateArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ContentVersions.
+     * @param {ContentVersionCreateManyArgs} args - Arguments to create many ContentVersions.
+     * @example
+     * // Create many ContentVersions
+     * const contentVersion = await prisma.contentVersion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ContentVersionCreateManyArgs>(args?: SelectSubset<T, ContentVersionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ContentVersions and returns the data saved in the database.
+     * @param {ContentVersionCreateManyAndReturnArgs} args - Arguments to create many ContentVersions.
+     * @example
+     * // Create many ContentVersions
+     * const contentVersion = await prisma.contentVersion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ContentVersions and only return the `id`
+     * const contentVersionWithIdOnly = await prisma.contentVersion.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ContentVersionCreateManyAndReturnArgs>(args?: SelectSubset<T, ContentVersionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ContentVersion.
+     * @param {ContentVersionDeleteArgs} args - Arguments to delete one ContentVersion.
+     * @example
+     * // Delete one ContentVersion
+     * const ContentVersion = await prisma.contentVersion.delete({
+     *   where: {
+     *     // ... filter to delete one ContentVersion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ContentVersionDeleteArgs>(args: SelectSubset<T, ContentVersionDeleteArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ContentVersion.
+     * @param {ContentVersionUpdateArgs} args - Arguments to update one ContentVersion.
+     * @example
+     * // Update one ContentVersion
+     * const contentVersion = await prisma.contentVersion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ContentVersionUpdateArgs>(args: SelectSubset<T, ContentVersionUpdateArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ContentVersions.
+     * @param {ContentVersionDeleteManyArgs} args - Arguments to filter ContentVersions to delete.
+     * @example
+     * // Delete a few ContentVersions
+     * const { count } = await prisma.contentVersion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ContentVersionDeleteManyArgs>(args?: SelectSubset<T, ContentVersionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ContentVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ContentVersions
+     * const contentVersion = await prisma.contentVersion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ContentVersionUpdateManyArgs>(args: SelectSubset<T, ContentVersionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ContentVersion.
+     * @param {ContentVersionUpsertArgs} args - Arguments to update or create a ContentVersion.
+     * @example
+     * // Update or create a ContentVersion
+     * const contentVersion = await prisma.contentVersion.upsert({
+     *   create: {
+     *     // ... data to create a ContentVersion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ContentVersion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ContentVersionUpsertArgs>(args: SelectSubset<T, ContentVersionUpsertArgs<ExtArgs>>): Prisma__ContentVersionClient<$Result.GetResult<Prisma.$ContentVersionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ContentVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionCountArgs} args - Arguments to filter ContentVersions to count.
+     * @example
+     * // Count the number of ContentVersions
+     * const count = await prisma.contentVersion.count({
+     *   where: {
+     *     // ... the filter for the ContentVersions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ContentVersionCountArgs>(
+      args?: Subset<T, ContentVersionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ContentVersionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ContentVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ContentVersionAggregateArgs>(args: Subset<T, ContentVersionAggregateArgs>): Prisma.PrismaPromise<GetContentVersionAggregateType<T>>
+
+    /**
+     * Group by ContentVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContentVersionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ContentVersionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ContentVersionGroupByArgs['orderBy'] }
+        : { orderBy?: ContentVersionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ContentVersionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetContentVersionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ContentVersion model
+   */
+  readonly fields: ContentVersionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ContentVersion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ContentVersionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    content<T extends ContentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ContentDefaultArgs<ExtArgs>>): Prisma__ContentClient<$Result.GetResult<Prisma.$ContentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ContentVersion model
+   */ 
+  interface ContentVersionFieldRefs {
+    readonly id: FieldRef<"ContentVersion", 'Int'>
+    readonly content_id: FieldRef<"ContentVersion", 'Int'>
+    readonly created_at: FieldRef<"ContentVersion", 'DateTime'>
+    readonly blocks: FieldRef<"ContentVersion", 'Json'>
+    readonly data: FieldRef<"ContentVersion", 'Json'>
+    readonly title: FieldRef<"ContentVersion", 'String'>
+    readonly description: FieldRef<"ContentVersion", 'String'>
+    readonly slug: FieldRef<"ContentVersion", 'String'>
+    readonly featured: FieldRef<"ContentVersion", 'Boolean'>
+    readonly author_id: FieldRef<"ContentVersion", 'Int'>
+    readonly category_ids: FieldRef<"ContentVersion", 'Int[]'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ContentVersion findUnique
+   */
+  export type ContentVersionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which ContentVersion to fetch.
+     */
+    where: ContentVersionWhereUniqueInput
+  }
+
+  /**
+   * ContentVersion findUniqueOrThrow
+   */
+  export type ContentVersionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which ContentVersion to fetch.
+     */
+    where: ContentVersionWhereUniqueInput
+  }
+
+  /**
+   * ContentVersion findFirst
+   */
+  export type ContentVersionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which ContentVersion to fetch.
+     */
+    where?: ContentVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ContentVersions to fetch.
+     */
+    orderBy?: ContentVersionOrderByWithRelationInput | ContentVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ContentVersions.
+     */
+    cursor?: ContentVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ContentVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ContentVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ContentVersions.
+     */
+    distinct?: ContentVersionScalarFieldEnum | ContentVersionScalarFieldEnum[]
+  }
+
+  /**
+   * ContentVersion findFirstOrThrow
+   */
+  export type ContentVersionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which ContentVersion to fetch.
+     */
+    where?: ContentVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ContentVersions to fetch.
+     */
+    orderBy?: ContentVersionOrderByWithRelationInput | ContentVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ContentVersions.
+     */
+    cursor?: ContentVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ContentVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ContentVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ContentVersions.
+     */
+    distinct?: ContentVersionScalarFieldEnum | ContentVersionScalarFieldEnum[]
+  }
+
+  /**
+   * ContentVersion findMany
+   */
+  export type ContentVersionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which ContentVersions to fetch.
+     */
+    where?: ContentVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ContentVersions to fetch.
+     */
+    orderBy?: ContentVersionOrderByWithRelationInput | ContentVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ContentVersions.
+     */
+    cursor?: ContentVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ContentVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ContentVersions.
+     */
+    skip?: number
+    distinct?: ContentVersionScalarFieldEnum | ContentVersionScalarFieldEnum[]
+  }
+
+  /**
+   * ContentVersion create
+   */
+  export type ContentVersionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ContentVersion.
+     */
+    data: XOR<ContentVersionCreateInput, ContentVersionUncheckedCreateInput>
+  }
+
+  /**
+   * ContentVersion createMany
+   */
+  export type ContentVersionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ContentVersions.
+     */
+    data: ContentVersionCreateManyInput | ContentVersionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ContentVersion createManyAndReturn
+   */
+  export type ContentVersionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ContentVersions.
+     */
+    data: ContentVersionCreateManyInput | ContentVersionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ContentVersion update
+   */
+  export type ContentVersionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ContentVersion.
+     */
+    data: XOR<ContentVersionUpdateInput, ContentVersionUncheckedUpdateInput>
+    /**
+     * Choose, which ContentVersion to update.
+     */
+    where: ContentVersionWhereUniqueInput
+  }
+
+  /**
+   * ContentVersion updateMany
+   */
+  export type ContentVersionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ContentVersions.
+     */
+    data: XOR<ContentVersionUpdateManyMutationInput, ContentVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which ContentVersions to update
+     */
+    where?: ContentVersionWhereInput
+  }
+
+  /**
+   * ContentVersion upsert
+   */
+  export type ContentVersionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ContentVersion to update in case it exists.
+     */
+    where: ContentVersionWhereUniqueInput
+    /**
+     * In case the ContentVersion found by the `where` argument doesn't exist, create a new ContentVersion with this data.
+     */
+    create: XOR<ContentVersionCreateInput, ContentVersionUncheckedCreateInput>
+    /**
+     * In case the ContentVersion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ContentVersionUpdateInput, ContentVersionUncheckedUpdateInput>
+  }
+
+  /**
+   * ContentVersion delete
+   */
+  export type ContentVersionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
+    /**
+     * Filter which ContentVersion to delete.
+     */
+    where: ContentVersionWhereUniqueInput
+  }
+
+  /**
+   * ContentVersion deleteMany
+   */
+  export type ContentVersionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ContentVersions to delete
+     */
+    where?: ContentVersionWhereInput
+  }
+
+  /**
+   * ContentVersion without action
+   */
+  export type ContentVersionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContentVersion
+     */
+    select?: ContentVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContentVersionInclude<ExtArgs> | null
   }
 
 
@@ -16340,6 +17602,7 @@ export namespace Prisma {
     organizations?: boolean | Users$organizationsArgs<ExtArgs>
     media?: boolean | Users$mediaArgs<ExtArgs>
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    redirects?: boolean | Users$redirectsArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["users"]>
 
@@ -16375,6 +17638,7 @@ export namespace Prisma {
     organizations?: boolean | Users$organizationsArgs<ExtArgs>
     media?: boolean | Users$mediaArgs<ExtArgs>
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    redirects?: boolean | Users$redirectsArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UsersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16388,6 +17652,7 @@ export namespace Prisma {
       organizations: Prisma.$UserOrganizationPayload<ExtArgs>[]
       media: Prisma.$MediaPayload<ExtArgs> | null
       organization: Prisma.$OrganizationPayload<ExtArgs>
+      redirects: Prisma.$redirectsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -16767,6 +18032,7 @@ export namespace Prisma {
     organizations<T extends Users$organizationsArgs<ExtArgs> = {}>(args?: Subset<T, Users$organizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserOrganizationPayload<ExtArgs>, T, "findMany"> | Null>
     media<T extends Users$mediaArgs<ExtArgs> = {}>(args?: Subset<T, Users$mediaArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    redirects<T extends Users$redirectsArgs<ExtArgs> = {}>(args?: Subset<T, Users$redirectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17159,6 +18425,26 @@ export namespace Prisma {
   }
 
   /**
+   * Users.redirects
+   */
+  export type Users$redirectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    where?: redirectsWhereInput
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    cursor?: redirectsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RedirectsScalarFieldEnum | RedirectsScalarFieldEnum[]
+  }
+
+  /**
    * Users without action
    */
   export type UsersDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17521,6 +18807,7 @@ export namespace Prisma {
     structs?: boolean | Organization$structsArgs<ExtArgs>
     struct_sets?: boolean | Organization$struct_setsArgs<ExtArgs>
     struct_set_instances?: boolean | Organization$struct_set_instancesArgs<ExtArgs>
+    redirects?: boolean | Organization$redirectsArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organization"]>
 
@@ -17595,6 +18882,7 @@ export namespace Prisma {
     structs?: boolean | Organization$structsArgs<ExtArgs>
     struct_sets?: boolean | Organization$struct_setsArgs<ExtArgs>
     struct_set_instances?: boolean | Organization$struct_set_instancesArgs<ExtArgs>
+    redirects?: boolean | Organization$redirectsArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -17624,6 +18912,7 @@ export namespace Prisma {
       structs: Prisma.$structPayload<ExtArgs>[]
       struct_sets: Prisma.$struct_setPayload<ExtArgs>[]
       struct_set_instances: Prisma.$struct_set_instancePayload<ExtArgs>[]
+      redirects: Prisma.$redirectsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -18033,6 +19322,7 @@ export namespace Prisma {
     structs<T extends Organization$structsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$structsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$structPayload<ExtArgs>, T, "findMany"> | Null>
     struct_sets<T extends Organization$struct_setsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$struct_setsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$struct_setPayload<ExtArgs>, T, "findMany"> | Null>
     struct_set_instances<T extends Organization$struct_set_instancesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$struct_set_instancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$struct_set_instancePayload<ExtArgs>, T, "findMany"> | Null>
+    redirects<T extends Organization$redirectsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$redirectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18829,6 +20119,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: Struct_set_instanceScalarFieldEnum | Struct_set_instanceScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.redirects
+   */
+  export type Organization$redirectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    where?: redirectsWhereInput
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    cursor?: redirectsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RedirectsScalarFieldEnum | RedirectsScalarFieldEnum[]
   }
 
   /**
@@ -33319,6 +34629,1042 @@ export namespace Prisma {
 
 
   /**
+   * Model redirects
+   */
+
+  export type AggregateRedirects = {
+    _count: RedirectsCountAggregateOutputType | null
+    _avg: RedirectsAvgAggregateOutputType | null
+    _sum: RedirectsSumAggregateOutputType | null
+    _min: RedirectsMinAggregateOutputType | null
+    _max: RedirectsMaxAggregateOutputType | null
+  }
+
+  export type RedirectsAvgAggregateOutputType = {
+    id: number | null
+    status_code: number | null
+    organization_id: number | null
+    user_id: number | null
+  }
+
+  export type RedirectsSumAggregateOutputType = {
+    id: number | null
+    status_code: number | null
+    organization_id: number | null
+    user_id: number | null
+  }
+
+  export type RedirectsMinAggregateOutputType = {
+    id: number | null
+    from_address: string | null
+    to_address: string | null
+    status_code: number | null
+    organization_id: number | null
+    user_id: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type RedirectsMaxAggregateOutputType = {
+    id: number | null
+    from_address: string | null
+    to_address: string | null
+    status_code: number | null
+    organization_id: number | null
+    user_id: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type RedirectsCountAggregateOutputType = {
+    id: number
+    from_address: number
+    to_address: number
+    status_code: number
+    organization_id: number
+    user_id: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type RedirectsAvgAggregateInputType = {
+    id?: true
+    status_code?: true
+    organization_id?: true
+    user_id?: true
+  }
+
+  export type RedirectsSumAggregateInputType = {
+    id?: true
+    status_code?: true
+    organization_id?: true
+    user_id?: true
+  }
+
+  export type RedirectsMinAggregateInputType = {
+    id?: true
+    from_address?: true
+    to_address?: true
+    status_code?: true
+    organization_id?: true
+    user_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type RedirectsMaxAggregateInputType = {
+    id?: true
+    from_address?: true
+    to_address?: true
+    status_code?: true
+    organization_id?: true
+    user_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type RedirectsCountAggregateInputType = {
+    id?: true
+    from_address?: true
+    to_address?: true
+    status_code?: true
+    organization_id?: true
+    user_id?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type RedirectsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which redirects to aggregate.
+     */
+    where?: redirectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of redirects to fetch.
+     */
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: redirectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` redirects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` redirects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned redirects
+    **/
+    _count?: true | RedirectsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RedirectsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RedirectsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RedirectsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RedirectsMaxAggregateInputType
+  }
+
+  export type GetRedirectsAggregateType<T extends RedirectsAggregateArgs> = {
+        [P in keyof T & keyof AggregateRedirects]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRedirects[P]>
+      : GetScalarType<T[P], AggregateRedirects[P]>
+  }
+
+
+
+
+  export type redirectsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: redirectsWhereInput
+    orderBy?: redirectsOrderByWithAggregationInput | redirectsOrderByWithAggregationInput[]
+    by: RedirectsScalarFieldEnum[] | RedirectsScalarFieldEnum
+    having?: redirectsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RedirectsCountAggregateInputType | true
+    _avg?: RedirectsAvgAggregateInputType
+    _sum?: RedirectsSumAggregateInputType
+    _min?: RedirectsMinAggregateInputType
+    _max?: RedirectsMaxAggregateInputType
+  }
+
+  export type RedirectsGroupByOutputType = {
+    id: number
+    from_address: string
+    to_address: string
+    status_code: number
+    organization_id: number
+    user_id: number | null
+    created_at: Date
+    updated_at: Date
+    _count: RedirectsCountAggregateOutputType | null
+    _avg: RedirectsAvgAggregateOutputType | null
+    _sum: RedirectsSumAggregateOutputType | null
+    _min: RedirectsMinAggregateOutputType | null
+    _max: RedirectsMaxAggregateOutputType | null
+  }
+
+  type GetRedirectsGroupByPayload<T extends redirectsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RedirectsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RedirectsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RedirectsGroupByOutputType[P]>
+            : GetScalarType<T[P], RedirectsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type redirectsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    from_address?: boolean
+    to_address?: boolean
+    status_code?: boolean
+    organization_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | redirects$userArgs<ExtArgs>
+  }, ExtArgs["result"]["redirects"]>
+
+  export type redirectsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    from_address?: boolean
+    to_address?: boolean
+    status_code?: boolean
+    organization_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | redirects$userArgs<ExtArgs>
+  }, ExtArgs["result"]["redirects"]>
+
+  export type redirectsSelectScalar = {
+    id?: boolean
+    from_address?: boolean
+    to_address?: boolean
+    status_code?: boolean
+    organization_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type redirectsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | redirects$userArgs<ExtArgs>
+  }
+  export type redirectsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | redirects$userArgs<ExtArgs>
+  }
+
+  export type $redirectsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "redirects"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+      user: Prisma.$UsersPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      from_address: string
+      to_address: string
+      status_code: number
+      organization_id: number
+      user_id: number | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["redirects"]>
+    composites: {}
+  }
+
+  type redirectsGetPayload<S extends boolean | null | undefined | redirectsDefaultArgs> = $Result.GetResult<Prisma.$redirectsPayload, S>
+
+  type redirectsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<redirectsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: RedirectsCountAggregateInputType | true
+    }
+
+  export interface redirectsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['redirects'], meta: { name: 'redirects' } }
+    /**
+     * Find zero or one Redirects that matches the filter.
+     * @param {redirectsFindUniqueArgs} args - Arguments to find a Redirects
+     * @example
+     * // Get one Redirects
+     * const redirects = await prisma.redirects.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends redirectsFindUniqueArgs>(args: SelectSubset<T, redirectsFindUniqueArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Redirects that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {redirectsFindUniqueOrThrowArgs} args - Arguments to find a Redirects
+     * @example
+     * // Get one Redirects
+     * const redirects = await prisma.redirects.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends redirectsFindUniqueOrThrowArgs>(args: SelectSubset<T, redirectsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Redirects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsFindFirstArgs} args - Arguments to find a Redirects
+     * @example
+     * // Get one Redirects
+     * const redirects = await prisma.redirects.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends redirectsFindFirstArgs>(args?: SelectSubset<T, redirectsFindFirstArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Redirects that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsFindFirstOrThrowArgs} args - Arguments to find a Redirects
+     * @example
+     * // Get one Redirects
+     * const redirects = await prisma.redirects.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends redirectsFindFirstOrThrowArgs>(args?: SelectSubset<T, redirectsFindFirstOrThrowArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Redirects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Redirects
+     * const redirects = await prisma.redirects.findMany()
+     * 
+     * // Get first 10 Redirects
+     * const redirects = await prisma.redirects.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const redirectsWithIdOnly = await prisma.redirects.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends redirectsFindManyArgs>(args?: SelectSubset<T, redirectsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Redirects.
+     * @param {redirectsCreateArgs} args - Arguments to create a Redirects.
+     * @example
+     * // Create one Redirects
+     * const Redirects = await prisma.redirects.create({
+     *   data: {
+     *     // ... data to create a Redirects
+     *   }
+     * })
+     * 
+     */
+    create<T extends redirectsCreateArgs>(args: SelectSubset<T, redirectsCreateArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Redirects.
+     * @param {redirectsCreateManyArgs} args - Arguments to create many Redirects.
+     * @example
+     * // Create many Redirects
+     * const redirects = await prisma.redirects.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends redirectsCreateManyArgs>(args?: SelectSubset<T, redirectsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Redirects and returns the data saved in the database.
+     * @param {redirectsCreateManyAndReturnArgs} args - Arguments to create many Redirects.
+     * @example
+     * // Create many Redirects
+     * const redirects = await prisma.redirects.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Redirects and only return the `id`
+     * const redirectsWithIdOnly = await prisma.redirects.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends redirectsCreateManyAndReturnArgs>(args?: SelectSubset<T, redirectsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Redirects.
+     * @param {redirectsDeleteArgs} args - Arguments to delete one Redirects.
+     * @example
+     * // Delete one Redirects
+     * const Redirects = await prisma.redirects.delete({
+     *   where: {
+     *     // ... filter to delete one Redirects
+     *   }
+     * })
+     * 
+     */
+    delete<T extends redirectsDeleteArgs>(args: SelectSubset<T, redirectsDeleteArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Redirects.
+     * @param {redirectsUpdateArgs} args - Arguments to update one Redirects.
+     * @example
+     * // Update one Redirects
+     * const redirects = await prisma.redirects.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends redirectsUpdateArgs>(args: SelectSubset<T, redirectsUpdateArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Redirects.
+     * @param {redirectsDeleteManyArgs} args - Arguments to filter Redirects to delete.
+     * @example
+     * // Delete a few Redirects
+     * const { count } = await prisma.redirects.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends redirectsDeleteManyArgs>(args?: SelectSubset<T, redirectsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Redirects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Redirects
+     * const redirects = await prisma.redirects.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends redirectsUpdateManyArgs>(args: SelectSubset<T, redirectsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Redirects.
+     * @param {redirectsUpsertArgs} args - Arguments to update or create a Redirects.
+     * @example
+     * // Update or create a Redirects
+     * const redirects = await prisma.redirects.upsert({
+     *   create: {
+     *     // ... data to create a Redirects
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Redirects we want to update
+     *   }
+     * })
+     */
+    upsert<T extends redirectsUpsertArgs>(args: SelectSubset<T, redirectsUpsertArgs<ExtArgs>>): Prisma__redirectsClient<$Result.GetResult<Prisma.$redirectsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Redirects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsCountArgs} args - Arguments to filter Redirects to count.
+     * @example
+     * // Count the number of Redirects
+     * const count = await prisma.redirects.count({
+     *   where: {
+     *     // ... the filter for the Redirects we want to count
+     *   }
+     * })
+    **/
+    count<T extends redirectsCountArgs>(
+      args?: Subset<T, redirectsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RedirectsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Redirects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RedirectsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RedirectsAggregateArgs>(args: Subset<T, RedirectsAggregateArgs>): Prisma.PrismaPromise<GetRedirectsAggregateType<T>>
+
+    /**
+     * Group by Redirects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {redirectsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends redirectsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: redirectsGroupByArgs['orderBy'] }
+        : { orderBy?: redirectsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, redirectsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRedirectsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the redirects model
+   */
+  readonly fields: redirectsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for redirects.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__redirectsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    user<T extends redirects$userArgs<ExtArgs> = {}>(args?: Subset<T, redirects$userArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the redirects model
+   */ 
+  interface redirectsFieldRefs {
+    readonly id: FieldRef<"redirects", 'Int'>
+    readonly from_address: FieldRef<"redirects", 'String'>
+    readonly to_address: FieldRef<"redirects", 'String'>
+    readonly status_code: FieldRef<"redirects", 'Int'>
+    readonly organization_id: FieldRef<"redirects", 'Int'>
+    readonly user_id: FieldRef<"redirects", 'Int'>
+    readonly created_at: FieldRef<"redirects", 'DateTime'>
+    readonly updated_at: FieldRef<"redirects", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * redirects findUnique
+   */
+  export type redirectsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter, which redirects to fetch.
+     */
+    where: redirectsWhereUniqueInput
+  }
+
+  /**
+   * redirects findUniqueOrThrow
+   */
+  export type redirectsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter, which redirects to fetch.
+     */
+    where: redirectsWhereUniqueInput
+  }
+
+  /**
+   * redirects findFirst
+   */
+  export type redirectsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter, which redirects to fetch.
+     */
+    where?: redirectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of redirects to fetch.
+     */
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for redirects.
+     */
+    cursor?: redirectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` redirects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` redirects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of redirects.
+     */
+    distinct?: RedirectsScalarFieldEnum | RedirectsScalarFieldEnum[]
+  }
+
+  /**
+   * redirects findFirstOrThrow
+   */
+  export type redirectsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter, which redirects to fetch.
+     */
+    where?: redirectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of redirects to fetch.
+     */
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for redirects.
+     */
+    cursor?: redirectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` redirects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` redirects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of redirects.
+     */
+    distinct?: RedirectsScalarFieldEnum | RedirectsScalarFieldEnum[]
+  }
+
+  /**
+   * redirects findMany
+   */
+  export type redirectsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter, which redirects to fetch.
+     */
+    where?: redirectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of redirects to fetch.
+     */
+    orderBy?: redirectsOrderByWithRelationInput | redirectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing redirects.
+     */
+    cursor?: redirectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` redirects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` redirects.
+     */
+    skip?: number
+    distinct?: RedirectsScalarFieldEnum | RedirectsScalarFieldEnum[]
+  }
+
+  /**
+   * redirects create
+   */
+  export type redirectsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a redirects.
+     */
+    data: XOR<redirectsCreateInput, redirectsUncheckedCreateInput>
+  }
+
+  /**
+   * redirects createMany
+   */
+  export type redirectsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many redirects.
+     */
+    data: redirectsCreateManyInput | redirectsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * redirects createManyAndReturn
+   */
+  export type redirectsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many redirects.
+     */
+    data: redirectsCreateManyInput | redirectsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * redirects update
+   */
+  export type redirectsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a redirects.
+     */
+    data: XOR<redirectsUpdateInput, redirectsUncheckedUpdateInput>
+    /**
+     * Choose, which redirects to update.
+     */
+    where: redirectsWhereUniqueInput
+  }
+
+  /**
+   * redirects updateMany
+   */
+  export type redirectsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update redirects.
+     */
+    data: XOR<redirectsUpdateManyMutationInput, redirectsUncheckedUpdateManyInput>
+    /**
+     * Filter which redirects to update
+     */
+    where?: redirectsWhereInput
+  }
+
+  /**
+   * redirects upsert
+   */
+  export type redirectsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the redirects to update in case it exists.
+     */
+    where: redirectsWhereUniqueInput
+    /**
+     * In case the redirects found by the `where` argument doesn't exist, create a new redirects with this data.
+     */
+    create: XOR<redirectsCreateInput, redirectsUncheckedCreateInput>
+    /**
+     * In case the redirects was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<redirectsUpdateInput, redirectsUncheckedUpdateInput>
+  }
+
+  /**
+   * redirects delete
+   */
+  export type redirectsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+    /**
+     * Filter which redirects to delete.
+     */
+    where: redirectsWhereUniqueInput
+  }
+
+  /**
+   * redirects deleteMany
+   */
+  export type redirectsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which redirects to delete
+     */
+    where?: redirectsWhereInput
+  }
+
+  /**
+   * redirects.user
+   */
+  export type redirects$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Users
+     */
+    select?: UsersSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsersInclude<ExtArgs> | null
+    where?: UsersWhereInput
+  }
+
+  /**
+   * redirects without action
+   */
+  export type redirectsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the redirects
+     */
+    select?: redirectsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: redirectsInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model struct
    */
 
@@ -36546,6 +38892,23 @@ export namespace Prisma {
   export type ContentScalarFieldEnum = (typeof ContentScalarFieldEnum)[keyof typeof ContentScalarFieldEnum]
 
 
+  export const ContentVersionScalarFieldEnum: {
+    id: 'id',
+    content_id: 'content_id',
+    created_at: 'created_at',
+    blocks: 'blocks',
+    data: 'data',
+    title: 'title',
+    description: 'description',
+    slug: 'slug',
+    featured: 'featured',
+    author_id: 'author_id',
+    category_ids: 'category_ids'
+  };
+
+  export type ContentVersionScalarFieldEnum = (typeof ContentVersionScalarFieldEnum)[keyof typeof ContentVersionScalarFieldEnum]
+
+
   export const Form_fieldScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -36906,6 +39269,20 @@ export namespace Prisma {
   };
 
   export type LinkPageScalarFieldEnum = (typeof LinkPageScalarFieldEnum)[keyof typeof LinkPageScalarFieldEnum]
+
+
+  export const RedirectsScalarFieldEnum: {
+    id: 'id',
+    from_address: 'from_address',
+    to_address: 'to_address',
+    status_code: 'status_code',
+    organization_id: 'organization_id',
+    user_id: 'user_id',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type RedirectsScalarFieldEnum = (typeof RedirectsScalarFieldEnum)[keyof typeof RedirectsScalarFieldEnum]
 
 
   export const StructScalarFieldEnum: {
@@ -37355,6 +39732,7 @@ export namespace Prisma {
     organization?: XOR<OrganizationNullableRelationFilter, OrganizationWhereInput> | null
     templateInstances?: ContentTemplateInstanceListRelationFilter
     content_categories?: CategoryListRelationFilter
+    versions?: ContentVersionListRelationFilter
   }
 
   export type ContentOrderByWithRelationInput = {
@@ -37383,6 +39761,7 @@ export namespace Prisma {
     organization?: OrganizationOrderByWithRelationInput
     templateInstances?: ContentTemplateInstanceOrderByRelationAggregateInput
     content_categories?: CategoryOrderByRelationAggregateInput
+    versions?: ContentVersionOrderByRelationAggregateInput
   }
 
   export type ContentWhereUniqueInput = Prisma.AtLeast<{
@@ -37415,6 +39794,7 @@ export namespace Prisma {
     organization?: XOR<OrganizationNullableRelationFilter, OrganizationWhereInput> | null
     templateInstances?: ContentTemplateInstanceListRelationFilter
     content_categories?: CategoryListRelationFilter
+    versions?: ContentVersionListRelationFilter
   }, "id" | "slug_organization_id">
 
   export type ContentOrderByWithAggregationInput = {
@@ -37467,6 +39847,93 @@ export namespace Prisma {
     published_at?: DateTimeNullableWithAggregatesFilter<"Content"> | Date | string | null
     scheduled_at?: DateTimeNullableWithAggregatesFilter<"Content"> | Date | string | null
     content_category?: StringNullableListFilter<"Content">
+  }
+
+  export type ContentVersionWhereInput = {
+    AND?: ContentVersionWhereInput | ContentVersionWhereInput[]
+    OR?: ContentVersionWhereInput[]
+    NOT?: ContentVersionWhereInput | ContentVersionWhereInput[]
+    id?: IntFilter<"ContentVersion"> | number
+    content_id?: IntFilter<"ContentVersion"> | number
+    created_at?: DateTimeFilter<"ContentVersion"> | Date | string
+    blocks?: JsonFilter<"ContentVersion">
+    data?: JsonFilter<"ContentVersion">
+    title?: StringNullableFilter<"ContentVersion"> | string | null
+    description?: StringNullableFilter<"ContentVersion"> | string | null
+    slug?: StringFilter<"ContentVersion"> | string
+    featured?: BoolFilter<"ContentVersion"> | boolean
+    author_id?: IntNullableFilter<"ContentVersion"> | number | null
+    category_ids?: IntNullableListFilter<"ContentVersion">
+    content?: XOR<ContentRelationFilter, ContentWhereInput>
+  }
+
+  export type ContentVersionOrderByWithRelationInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    created_at?: SortOrder
+    blocks?: SortOrder
+    data?: SortOrder
+    title?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    slug?: SortOrder
+    featured?: SortOrder
+    author_id?: SortOrderInput | SortOrder
+    category_ids?: SortOrder
+    content?: ContentOrderByWithRelationInput
+  }
+
+  export type ContentVersionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ContentVersionWhereInput | ContentVersionWhereInput[]
+    OR?: ContentVersionWhereInput[]
+    NOT?: ContentVersionWhereInput | ContentVersionWhereInput[]
+    content_id?: IntFilter<"ContentVersion"> | number
+    created_at?: DateTimeFilter<"ContentVersion"> | Date | string
+    blocks?: JsonFilter<"ContentVersion">
+    data?: JsonFilter<"ContentVersion">
+    title?: StringNullableFilter<"ContentVersion"> | string | null
+    description?: StringNullableFilter<"ContentVersion"> | string | null
+    slug?: StringFilter<"ContentVersion"> | string
+    featured?: BoolFilter<"ContentVersion"> | boolean
+    author_id?: IntNullableFilter<"ContentVersion"> | number | null
+    category_ids?: IntNullableListFilter<"ContentVersion">
+    content?: XOR<ContentRelationFilter, ContentWhereInput>
+  }, "id">
+
+  export type ContentVersionOrderByWithAggregationInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    created_at?: SortOrder
+    blocks?: SortOrder
+    data?: SortOrder
+    title?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    slug?: SortOrder
+    featured?: SortOrder
+    author_id?: SortOrderInput | SortOrder
+    category_ids?: SortOrder
+    _count?: ContentVersionCountOrderByAggregateInput
+    _avg?: ContentVersionAvgOrderByAggregateInput
+    _max?: ContentVersionMaxOrderByAggregateInput
+    _min?: ContentVersionMinOrderByAggregateInput
+    _sum?: ContentVersionSumOrderByAggregateInput
+  }
+
+  export type ContentVersionScalarWhereWithAggregatesInput = {
+    AND?: ContentVersionScalarWhereWithAggregatesInput | ContentVersionScalarWhereWithAggregatesInput[]
+    OR?: ContentVersionScalarWhereWithAggregatesInput[]
+    NOT?: ContentVersionScalarWhereWithAggregatesInput | ContentVersionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ContentVersion"> | number
+    content_id?: IntWithAggregatesFilter<"ContentVersion"> | number
+    created_at?: DateTimeWithAggregatesFilter<"ContentVersion"> | Date | string
+    blocks?: JsonWithAggregatesFilter<"ContentVersion">
+    data?: JsonWithAggregatesFilter<"ContentVersion">
+    title?: StringNullableWithAggregatesFilter<"ContentVersion"> | string | null
+    description?: StringNullableWithAggregatesFilter<"ContentVersion"> | string | null
+    slug?: StringWithAggregatesFilter<"ContentVersion"> | string
+    featured?: BoolWithAggregatesFilter<"ContentVersion"> | boolean
+    author_id?: IntNullableWithAggregatesFilter<"ContentVersion"> | number | null
+    category_ids?: IntNullableListFilter<"ContentVersion">
   }
 
   export type form_fieldWhereInput = {
@@ -38115,6 +40582,7 @@ export namespace Prisma {
     organizations?: UserOrganizationListRelationFilter
     media?: XOR<MediaNullableRelationFilter, MediaWhereInput> | null
     organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
+    redirects?: RedirectsListRelationFilter
   }
 
   export type UsersOrderByWithRelationInput = {
@@ -38131,6 +40599,7 @@ export namespace Prisma {
     organizations?: UserOrganizationOrderByRelationAggregateInput
     media?: MediaOrderByWithRelationInput
     organization?: OrganizationOrderByWithRelationInput
+    redirects?: redirectsOrderByRelationAggregateInput
   }
 
   export type UsersWhereUniqueInput = Prisma.AtLeast<{
@@ -38150,6 +40619,7 @@ export namespace Prisma {
     organizations?: UserOrganizationListRelationFilter
     media?: XOR<MediaNullableRelationFilter, MediaWhereInput> | null
     organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
+    redirects?: RedirectsListRelationFilter
   }, "id" | "email">
 
   export type UsersOrderByWithAggregationInput = {
@@ -38233,6 +40703,7 @@ export namespace Prisma {
     structs?: StructListRelationFilter
     struct_sets?: Struct_setListRelationFilter
     struct_set_instances?: Struct_set_instanceListRelationFilter
+    redirects?: RedirectsListRelationFilter
   }
 
   export type OrganizationOrderByWithRelationInput = {
@@ -38279,6 +40750,7 @@ export namespace Prisma {
     structs?: structOrderByRelationAggregateInput
     struct_sets?: struct_setOrderByRelationAggregateInput
     struct_set_instances?: struct_set_instanceOrderByRelationAggregateInput
+    redirects?: redirectsOrderByRelationAggregateInput
   }
 
   export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -38328,6 +40800,7 @@ export namespace Prisma {
     structs?: StructListRelationFilter
     struct_sets?: Struct_setListRelationFilter
     struct_set_instances?: Struct_set_instanceListRelationFilter
+    redirects?: RedirectsListRelationFilter
   }, "id" | "stripe_customer_id">
 
   export type OrganizationOrderByWithAggregationInput = {
@@ -39478,6 +41951,82 @@ export namespace Prisma {
     links?: JsonNullableListFilter<"LinkPage">
   }
 
+  export type redirectsWhereInput = {
+    AND?: redirectsWhereInput | redirectsWhereInput[]
+    OR?: redirectsWhereInput[]
+    NOT?: redirectsWhereInput | redirectsWhereInput[]
+    id?: IntFilter<"redirects"> | number
+    from_address?: StringFilter<"redirects"> | string
+    to_address?: StringFilter<"redirects"> | string
+    status_code?: IntFilter<"redirects"> | number
+    organization_id?: IntFilter<"redirects"> | number
+    user_id?: IntNullableFilter<"redirects"> | number | null
+    created_at?: DateTimeFilter<"redirects"> | Date | string
+    updated_at?: DateTimeFilter<"redirects"> | Date | string
+    organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
+    user?: XOR<UsersNullableRelationFilter, UsersWhereInput> | null
+  }
+
+  export type redirectsOrderByWithRelationInput = {
+    id?: SortOrder
+    from_address?: SortOrder
+    to_address?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+    user?: UsersOrderByWithRelationInput
+  }
+
+  export type redirectsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    organization_id_from_address?: redirectsOrganization_idFrom_addressCompoundUniqueInput
+    AND?: redirectsWhereInput | redirectsWhereInput[]
+    OR?: redirectsWhereInput[]
+    NOT?: redirectsWhereInput | redirectsWhereInput[]
+    from_address?: StringFilter<"redirects"> | string
+    to_address?: StringFilter<"redirects"> | string
+    status_code?: IntFilter<"redirects"> | number
+    organization_id?: IntFilter<"redirects"> | number
+    user_id?: IntNullableFilter<"redirects"> | number | null
+    created_at?: DateTimeFilter<"redirects"> | Date | string
+    updated_at?: DateTimeFilter<"redirects"> | Date | string
+    organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
+    user?: XOR<UsersNullableRelationFilter, UsersWhereInput> | null
+  }, "id" | "organization_id_from_address">
+
+  export type redirectsOrderByWithAggregationInput = {
+    id?: SortOrder
+    from_address?: SortOrder
+    to_address?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: redirectsCountOrderByAggregateInput
+    _avg?: redirectsAvgOrderByAggregateInput
+    _max?: redirectsMaxOrderByAggregateInput
+    _min?: redirectsMinOrderByAggregateInput
+    _sum?: redirectsSumOrderByAggregateInput
+  }
+
+  export type redirectsScalarWhereWithAggregatesInput = {
+    AND?: redirectsScalarWhereWithAggregatesInput | redirectsScalarWhereWithAggregatesInput[]
+    OR?: redirectsScalarWhereWithAggregatesInput[]
+    NOT?: redirectsScalarWhereWithAggregatesInput | redirectsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"redirects"> | number
+    from_address?: StringWithAggregatesFilter<"redirects"> | string
+    to_address?: StringWithAggregatesFilter<"redirects"> | string
+    status_code?: IntWithAggregatesFilter<"redirects"> | number
+    organization_id?: IntWithAggregatesFilter<"redirects"> | number
+    user_id?: IntNullableWithAggregatesFilter<"redirects"> | number | null
+    created_at?: DateTimeWithAggregatesFilter<"redirects"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"redirects"> | Date | string
+  }
+
   export type structWhereInput = {
     AND?: structWhereInput | structWhereInput[]
     OR?: structWhereInput[]
@@ -39989,6 +42538,7 @@ export namespace Prisma {
     organization?: OrganizationCreateNestedOneWithoutContentInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateInput = {
@@ -40014,6 +42564,7 @@ export namespace Prisma {
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentUpdateInput = {
@@ -40038,6 +42589,7 @@ export namespace Prisma {
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateInput = {
@@ -40063,6 +42615,7 @@ export namespace Prisma {
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type ContentCreateManyInput = {
@@ -40125,6 +42678,100 @@ export namespace Prisma {
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     content_category?: ContentUpdatecontent_categoryInput | string[]
+  }
+
+  export type ContentVersionCreateInput = {
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
+    content: ContentCreateNestedOneWithoutVersionsInput
+  }
+
+  export type ContentVersionUncheckedCreateInput = {
+    id?: number
+    content_id: number
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUpdateInput = {
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+    content?: ContentUpdateOneRequiredWithoutVersionsNestedInput
+  }
+
+  export type ContentVersionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    content_id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionCreateManyInput = {
+    id?: number
+    content_id: number
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUpdateManyMutationInput = {
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    content_id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
   }
 
   export type form_fieldCreateInput = {
@@ -40754,6 +43401,7 @@ export namespace Prisma {
     organizations?: UserOrganizationCreateNestedManyWithoutUserInput
     media?: MediaCreateNestedOneWithoutUsersInput
     organization: OrganizationCreateNestedOneWithoutUsersInput
+    redirects?: redirectsCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateInput = {
@@ -40768,6 +43416,7 @@ export namespace Prisma {
     role?: string
     media_id?: number | null
     organizations?: UserOrganizationUncheckedCreateNestedManyWithoutUserInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersUpdateInput = {
@@ -40781,6 +43430,7 @@ export namespace Prisma {
     organizations?: UserOrganizationUpdateManyWithoutUserNestedInput
     media?: MediaUpdateOneWithoutUsersNestedInput
     organization?: OrganizationUpdateOneRequiredWithoutUsersNestedInput
+    redirects?: redirectsUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateInput = {
@@ -40795,6 +43445,7 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     media_id?: NullableIntFieldUpdateOperationsInput | number | null
     organizations?: UserOrganizationUncheckedUpdateManyWithoutUserNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersCreateManyInput = {
@@ -40876,6 +43527,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateInput = {
@@ -40922,6 +43574,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUpdateInput = {
@@ -40967,6 +43620,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateInput = {
@@ -41013,6 +43667,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateManyInput = {
@@ -42223,6 +44878,78 @@ export namespace Prisma {
     links?: LinkPageUpdatelinksInput | InputJsonValue[]
   }
 
+  export type redirectsCreateInput = {
+    from_address: string
+    to_address: string
+    status_code?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    organization: OrganizationCreateNestedOneWithoutRedirectsInput
+    user?: UsersCreateNestedOneWithoutRedirectsInput
+  }
+
+  export type redirectsUncheckedCreateInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    organization_id: number
+    user_id?: number | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type redirectsUpdateInput = {
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutRedirectsNestedInput
+    user?: UsersUpdateOneWithoutRedirectsNestedInput
+  }
+
+  export type redirectsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    organization_id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type redirectsCreateManyInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    organization_id: number
+    user_id?: number | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type redirectsUpdateManyMutationInput = {
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type redirectsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    organization_id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type structCreateInput = {
     created_at?: Date | string
     updated_at?: Date | string
@@ -42884,11 +45611,21 @@ export namespace Prisma {
     none?: ContentTemplateInstanceWhereInput
   }
 
+  export type ContentVersionListRelationFilter = {
+    every?: ContentVersionWhereInput
+    some?: ContentVersionWhereInput
+    none?: ContentVersionWhereInput
+  }
+
   export type CommentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type ContentTemplateInstanceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ContentVersionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43008,6 +45745,69 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type IntNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    has?: number | IntFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListIntFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListIntFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type ContentRelationFilter = {
+    is?: ContentWhereInput
+    isNot?: ContentWhereInput
+  }
+
+  export type ContentVersionCountOrderByAggregateInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    created_at?: SortOrder
+    blocks?: SortOrder
+    data?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    slug?: SortOrder
+    featured?: SortOrder
+    author_id?: SortOrder
+    category_ids?: SortOrder
+  }
+
+  export type ContentVersionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    author_id?: SortOrder
+    category_ids?: SortOrder
+  }
+
+  export type ContentVersionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    created_at?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    slug?: SortOrder
+    featured?: SortOrder
+    author_id?: SortOrder
+  }
+
+  export type ContentVersionMinOrderByAggregateInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    created_at?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    slug?: SortOrder
+    featured?: SortOrder
+    author_id?: SortOrder
+  }
+
+  export type ContentVersionSumOrderByAggregateInput = {
+    id?: SortOrder
+    content_id?: SortOrder
+    author_id?: SortOrder
+    category_ids?: SortOrder
   }
 
   export type Enumfield_typeFilter<$PrismaModel = never> = {
@@ -43262,11 +46062,6 @@ export namespace Prisma {
   export type author_socialSumOrderByAggregateInput = {
     id?: SortOrder
     author_id?: SortOrder
-  }
-
-  export type ContentRelationFilter = {
-    is?: ContentWhereInput
-    isNot?: ContentWhereInput
   }
 
   export type CommentNullableRelationFilter = {
@@ -43526,7 +46321,17 @@ export namespace Prisma {
     isNot?: MediaWhereInput | null
   }
 
+  export type RedirectsListRelationFilter = {
+    every?: redirectsWhereInput
+    some?: redirectsWhereInput
+    none?: redirectsWhereInput
+  }
+
   export type UserOrganizationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type redirectsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -44552,6 +47357,63 @@ export namespace Prisma {
     media_id?: SortOrder
   }
 
+  export type UsersNullableRelationFilter = {
+    is?: UsersWhereInput | null
+    isNot?: UsersWhereInput | null
+  }
+
+  export type redirectsOrganization_idFrom_addressCompoundUniqueInput = {
+    organization_id: number
+    from_address: string
+  }
+
+  export type redirectsCountOrderByAggregateInput = {
+    id?: SortOrder
+    from_address?: SortOrder
+    to_address?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type redirectsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrder
+  }
+
+  export type redirectsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    from_address?: SortOrder
+    to_address?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type redirectsMinOrderByAggregateInput = {
+    id?: SortOrder
+    from_address?: SortOrder
+    to_address?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type redirectsSumOrderByAggregateInput = {
+    id?: SortOrder
+    status_code?: SortOrder
+    organization_id?: SortOrder
+    user_id?: SortOrder
+  }
+
   export type structCountOrderByAggregateInput = {
     id?: SortOrder
     created_at?: SortOrder
@@ -45125,6 +47987,13 @@ export namespace Prisma {
     connect?: CategoryWhereUniqueInput | CategoryWhereUniqueInput[]
   }
 
+  export type ContentVersionCreateNestedManyWithoutContentInput = {
+    create?: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput> | ContentVersionCreateWithoutContentInput[] | ContentVersionUncheckedCreateWithoutContentInput[]
+    connectOrCreate?: ContentVersionCreateOrConnectWithoutContentInput | ContentVersionCreateOrConnectWithoutContentInput[]
+    createMany?: ContentVersionCreateManyContentInputEnvelope
+    connect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+  }
+
   export type CommentUncheckedCreateNestedManyWithoutContentInput = {
     create?: XOR<CommentCreateWithoutContentInput, CommentUncheckedCreateWithoutContentInput> | CommentCreateWithoutContentInput[] | CommentUncheckedCreateWithoutContentInput[]
     connectOrCreate?: CommentCreateOrConnectWithoutContentInput | CommentCreateOrConnectWithoutContentInput[]
@@ -45143,6 +48012,13 @@ export namespace Prisma {
     create?: XOR<CategoryCreateWithoutContentsInput, CategoryUncheckedCreateWithoutContentsInput> | CategoryCreateWithoutContentsInput[] | CategoryUncheckedCreateWithoutContentsInput[]
     connectOrCreate?: CategoryCreateOrConnectWithoutContentsInput | CategoryCreateOrConnectWithoutContentsInput[]
     connect?: CategoryWhereUniqueInput | CategoryWhereUniqueInput[]
+  }
+
+  export type ContentVersionUncheckedCreateNestedManyWithoutContentInput = {
+    create?: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput> | ContentVersionCreateWithoutContentInput[] | ContentVersionUncheckedCreateWithoutContentInput[]
+    connectOrCreate?: ContentVersionCreateOrConnectWithoutContentInput | ContentVersionCreateOrConnectWithoutContentInput[]
+    createMany?: ContentVersionCreateManyContentInputEnvelope
+    connect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -45223,6 +48099,20 @@ export namespace Prisma {
     deleteMany?: CategoryScalarWhereInput | CategoryScalarWhereInput[]
   }
 
+  export type ContentVersionUpdateManyWithoutContentNestedInput = {
+    create?: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput> | ContentVersionCreateWithoutContentInput[] | ContentVersionUncheckedCreateWithoutContentInput[]
+    connectOrCreate?: ContentVersionCreateOrConnectWithoutContentInput | ContentVersionCreateOrConnectWithoutContentInput[]
+    upsert?: ContentVersionUpsertWithWhereUniqueWithoutContentInput | ContentVersionUpsertWithWhereUniqueWithoutContentInput[]
+    createMany?: ContentVersionCreateManyContentInputEnvelope
+    set?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    disconnect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    delete?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    connect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    update?: ContentVersionUpdateWithWhereUniqueWithoutContentInput | ContentVersionUpdateWithWhereUniqueWithoutContentInput[]
+    updateMany?: ContentVersionUpdateManyWithWhereWithoutContentInput | ContentVersionUpdateManyWithWhereWithoutContentInput[]
+    deleteMany?: ContentVersionScalarWhereInput | ContentVersionScalarWhereInput[]
+  }
+
   export type CommentUncheckedUpdateManyWithoutContentNestedInput = {
     create?: XOR<CommentCreateWithoutContentInput, CommentUncheckedCreateWithoutContentInput> | CommentCreateWithoutContentInput[] | CommentUncheckedCreateWithoutContentInput[]
     connectOrCreate?: CommentCreateOrConnectWithoutContentInput | CommentCreateOrConnectWithoutContentInput[]
@@ -45262,6 +48152,43 @@ export namespace Prisma {
     update?: CategoryUpdateWithWhereUniqueWithoutContentsInput | CategoryUpdateWithWhereUniqueWithoutContentsInput[]
     updateMany?: CategoryUpdateManyWithWhereWithoutContentsInput | CategoryUpdateManyWithWhereWithoutContentsInput[]
     deleteMany?: CategoryScalarWhereInput | CategoryScalarWhereInput[]
+  }
+
+  export type ContentVersionUncheckedUpdateManyWithoutContentNestedInput = {
+    create?: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput> | ContentVersionCreateWithoutContentInput[] | ContentVersionUncheckedCreateWithoutContentInput[]
+    connectOrCreate?: ContentVersionCreateOrConnectWithoutContentInput | ContentVersionCreateOrConnectWithoutContentInput[]
+    upsert?: ContentVersionUpsertWithWhereUniqueWithoutContentInput | ContentVersionUpsertWithWhereUniqueWithoutContentInput[]
+    createMany?: ContentVersionCreateManyContentInputEnvelope
+    set?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    disconnect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    delete?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    connect?: ContentVersionWhereUniqueInput | ContentVersionWhereUniqueInput[]
+    update?: ContentVersionUpdateWithWhereUniqueWithoutContentInput | ContentVersionUpdateWithWhereUniqueWithoutContentInput[]
+    updateMany?: ContentVersionUpdateManyWithWhereWithoutContentInput | ContentVersionUpdateManyWithWhereWithoutContentInput[]
+    deleteMany?: ContentVersionScalarWhereInput | ContentVersionScalarWhereInput[]
+  }
+
+  export type ContentVersionCreatecategory_idsInput = {
+    set: number[]
+  }
+
+  export type ContentCreateNestedOneWithoutVersionsInput = {
+    create?: XOR<ContentCreateWithoutVersionsInput, ContentUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: ContentCreateOrConnectWithoutVersionsInput
+    connect?: ContentWhereUniqueInput
+  }
+
+  export type ContentVersionUpdatecategory_idsInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type ContentUpdateOneRequiredWithoutVersionsNestedInput = {
+    create?: XOR<ContentCreateWithoutVersionsInput, ContentUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: ContentCreateOrConnectWithoutVersionsInput
+    upsert?: ContentUpsertWithoutVersionsInput
+    connect?: ContentWhereUniqueInput
+    update?: XOR<XOR<ContentUpdateToOneWithWhereWithoutVersionsInput, ContentUpdateWithoutVersionsInput>, ContentUncheckedUpdateWithoutVersionsInput>
   }
 
   export type form_fieldCreateoptionsInput = {
@@ -45785,11 +48712,25 @@ export namespace Prisma {
     connect?: OrganizationWhereUniqueInput
   }
 
+  export type redirectsCreateNestedManyWithoutUserInput = {
+    create?: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput> | redirectsCreateWithoutUserInput[] | redirectsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutUserInput | redirectsCreateOrConnectWithoutUserInput[]
+    createMany?: redirectsCreateManyUserInputEnvelope
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+  }
+
   export type UserOrganizationUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<UserOrganizationCreateWithoutUserInput, UserOrganizationUncheckedCreateWithoutUserInput> | UserOrganizationCreateWithoutUserInput[] | UserOrganizationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserOrganizationCreateOrConnectWithoutUserInput | UserOrganizationCreateOrConnectWithoutUserInput[]
     createMany?: UserOrganizationCreateManyUserInputEnvelope
     connect?: UserOrganizationWhereUniqueInput | UserOrganizationWhereUniqueInput[]
+  }
+
+  export type redirectsUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput> | redirectsCreateWithoutUserInput[] | redirectsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutUserInput | redirectsCreateOrConnectWithoutUserInput[]
+    createMany?: redirectsCreateManyUserInputEnvelope
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
   }
 
   export type UserOrganizationUpdateManyWithoutUserNestedInput = {
@@ -45824,6 +48765,20 @@ export namespace Prisma {
     update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutUsersInput, OrganizationUpdateWithoutUsersInput>, OrganizationUncheckedUpdateWithoutUsersInput>
   }
 
+  export type redirectsUpdateManyWithoutUserNestedInput = {
+    create?: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput> | redirectsCreateWithoutUserInput[] | redirectsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutUserInput | redirectsCreateOrConnectWithoutUserInput[]
+    upsert?: redirectsUpsertWithWhereUniqueWithoutUserInput | redirectsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: redirectsCreateManyUserInputEnvelope
+    set?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    disconnect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    delete?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    update?: redirectsUpdateWithWhereUniqueWithoutUserInput | redirectsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: redirectsUpdateManyWithWhereWithoutUserInput | redirectsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
+  }
+
   export type UserOrganizationUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<UserOrganizationCreateWithoutUserInput, UserOrganizationUncheckedCreateWithoutUserInput> | UserOrganizationCreateWithoutUserInput[] | UserOrganizationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserOrganizationCreateOrConnectWithoutUserInput | UserOrganizationCreateOrConnectWithoutUserInput[]
@@ -45836,6 +48791,20 @@ export namespace Prisma {
     update?: UserOrganizationUpdateWithWhereUniqueWithoutUserInput | UserOrganizationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: UserOrganizationUpdateManyWithWhereWithoutUserInput | UserOrganizationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: UserOrganizationScalarWhereInput | UserOrganizationScalarWhereInput[]
+  }
+
+  export type redirectsUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput> | redirectsCreateWithoutUserInput[] | redirectsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutUserInput | redirectsCreateOrConnectWithoutUserInput[]
+    upsert?: redirectsUpsertWithWhereUniqueWithoutUserInput | redirectsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: redirectsCreateManyUserInputEnvelope
+    set?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    disconnect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    delete?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    update?: redirectsUpdateWithWhereUniqueWithoutUserInput | redirectsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: redirectsUpdateManyWithWhereWithoutUserInput | redirectsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
   }
 
   export type CategoryCreateNestedManyWithoutOrganizationInput = {
@@ -45991,6 +48960,13 @@ export namespace Prisma {
     connect?: struct_set_instanceWhereUniqueInput | struct_set_instanceWhereUniqueInput[]
   }
 
+  export type redirectsCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput> | redirectsCreateWithoutOrganizationInput[] | redirectsUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutOrganizationInput | redirectsCreateOrConnectWithoutOrganizationInput[]
+    createMany?: redirectsCreateManyOrganizationInputEnvelope
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+  }
+
   export type CategoryUncheckedCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<CategoryCreateWithoutOrganizationInput, CategoryUncheckedCreateWithoutOrganizationInput> | CategoryCreateWithoutOrganizationInput[] | CategoryUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: CategoryCreateOrConnectWithoutOrganizationInput | CategoryCreateOrConnectWithoutOrganizationInput[]
@@ -46142,6 +49118,13 @@ export namespace Prisma {
     connectOrCreate?: struct_set_instanceCreateOrConnectWithoutOrganizationInput | struct_set_instanceCreateOrConnectWithoutOrganizationInput[]
     createMany?: struct_set_instanceCreateManyOrganizationInputEnvelope
     connect?: struct_set_instanceWhereUniqueInput | struct_set_instanceWhereUniqueInput[]
+  }
+
+  export type redirectsUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput> | redirectsCreateWithoutOrganizationInput[] | redirectsUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutOrganizationInput | redirectsCreateOrConnectWithoutOrganizationInput[]
+    createMany?: redirectsCreateManyOrganizationInputEnvelope
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
   }
 
   export type CategoryUpdateManyWithoutOrganizationNestedInput = {
@@ -46448,6 +49431,20 @@ export namespace Prisma {
     deleteMany?: struct_set_instanceScalarWhereInput | struct_set_instanceScalarWhereInput[]
   }
 
+  export type redirectsUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput> | redirectsCreateWithoutOrganizationInput[] | redirectsUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutOrganizationInput | redirectsCreateOrConnectWithoutOrganizationInput[]
+    upsert?: redirectsUpsertWithWhereUniqueWithoutOrganizationInput | redirectsUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: redirectsCreateManyOrganizationInputEnvelope
+    set?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    disconnect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    delete?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    update?: redirectsUpdateWithWhereUniqueWithoutOrganizationInput | redirectsUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: redirectsUpdateManyWithWhereWithoutOrganizationInput | redirectsUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
+  }
+
   export type CategoryUncheckedUpdateManyWithoutOrganizationNestedInput = {
     create?: XOR<CategoryCreateWithoutOrganizationInput, CategoryUncheckedCreateWithoutOrganizationInput> | CategoryCreateWithoutOrganizationInput[] | CategoryUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: CategoryCreateOrConnectWithoutOrganizationInput | CategoryCreateOrConnectWithoutOrganizationInput[]
@@ -46750,6 +49747,20 @@ export namespace Prisma {
     update?: struct_set_instanceUpdateWithWhereUniqueWithoutOrganizationInput | struct_set_instanceUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: struct_set_instanceUpdateManyWithWhereWithoutOrganizationInput | struct_set_instanceUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: struct_set_instanceScalarWhereInput | struct_set_instanceScalarWhereInput[]
+  }
+
+  export type redirectsUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput> | redirectsCreateWithoutOrganizationInput[] | redirectsUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: redirectsCreateOrConnectWithoutOrganizationInput | redirectsCreateOrConnectWithoutOrganizationInput[]
+    upsert?: redirectsUpsertWithWhereUniqueWithoutOrganizationInput | redirectsUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: redirectsCreateManyOrganizationInputEnvelope
+    set?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    disconnect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    delete?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    connect?: redirectsWhereUniqueInput | redirectsWhereUniqueInput[]
+    update?: redirectsUpdateWithWhereUniqueWithoutOrganizationInput | redirectsUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: redirectsUpdateManyWithWhereWithoutOrganizationInput | redirectsUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
   }
 
   export type org_detailsCreatesocialsInput = {
@@ -47402,6 +50413,36 @@ export namespace Prisma {
     update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutLink_pagesInput, OrganizationUpdateWithoutLink_pagesInput>, OrganizationUncheckedUpdateWithoutLink_pagesInput>
   }
 
+  export type OrganizationCreateNestedOneWithoutRedirectsInput = {
+    create?: XOR<OrganizationCreateWithoutRedirectsInput, OrganizationUncheckedCreateWithoutRedirectsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutRedirectsInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type UsersCreateNestedOneWithoutRedirectsInput = {
+    create?: XOR<UsersCreateWithoutRedirectsInput, UsersUncheckedCreateWithoutRedirectsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutRedirectsInput
+    connect?: UsersWhereUniqueInput
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutRedirectsNestedInput = {
+    create?: XOR<OrganizationCreateWithoutRedirectsInput, OrganizationUncheckedCreateWithoutRedirectsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutRedirectsInput
+    upsert?: OrganizationUpsertWithoutRedirectsInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutRedirectsInput, OrganizationUpdateWithoutRedirectsInput>, OrganizationUncheckedUpdateWithoutRedirectsInput>
+  }
+
+  export type UsersUpdateOneWithoutRedirectsNestedInput = {
+    create?: XOR<UsersCreateWithoutRedirectsInput, UsersUncheckedCreateWithoutRedirectsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutRedirectsInput
+    upsert?: UsersUpsertWithoutRedirectsInput
+    disconnect?: UsersWhereInput | boolean
+    delete?: UsersWhereInput | boolean
+    connect?: UsersWhereUniqueInput
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutRedirectsInput, UsersUpdateWithoutRedirectsInput>, UsersUncheckedUpdateWithoutRedirectsInput>
+  }
+
   export type form_fieldCreateNestedManyWithoutStructInput = {
     create?: XOR<form_fieldCreateWithoutStructInput, form_fieldUncheckedCreateWithoutStructInput> | form_fieldCreateWithoutStructInput[] | form_fieldUncheckedCreateWithoutStructInput[]
     connectOrCreate?: form_fieldCreateOrConnectWithoutStructInput | form_fieldCreateOrConnectWithoutStructInput[]
@@ -47973,6 +51014,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutCollectionsInput = {
@@ -48018,6 +51060,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutCollectionsInput = {
@@ -48046,6 +51089,7 @@ export namespace Prisma {
     organization?: OrganizationCreateNestedOneWithoutContentInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutCollectionInput = {
@@ -48070,6 +51114,7 @@ export namespace Prisma {
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutCollectionInput = {
@@ -48273,6 +51318,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutCollectionsInput = {
@@ -48318,6 +51364,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type ContentUpsertWithWhereUniqueWithoutCollectionInput = {
@@ -48550,6 +51597,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutCategoriesInput = {
@@ -48595,6 +51643,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutCategoriesInput = {
@@ -48696,6 +51745,7 @@ export namespace Prisma {
     collection: CollectionCreateNestedOneWithoutContentsInput
     organization?: OrganizationCreateNestedOneWithoutContentInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutContent_categoriesInput = {
@@ -48720,6 +51770,7 @@ export namespace Prisma {
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutContent_categoriesInput = {
@@ -48836,6 +51887,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutCategoriesInput = {
@@ -48881,6 +51933,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type CategoryUpsertWithoutChildrenInput = {
@@ -49114,6 +52167,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutContentInput = {
@@ -49159,6 +52213,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutContentInput = {
@@ -49217,6 +52272,41 @@ export namespace Prisma {
   export type CategoryCreateOrConnectWithoutContentsInput = {
     where: CategoryWhereUniqueInput
     create: XOR<CategoryCreateWithoutContentsInput, CategoryUncheckedCreateWithoutContentsInput>
+  }
+
+  export type ContentVersionCreateWithoutContentInput = {
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUncheckedCreateWithoutContentInput = {
+    id?: number
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionCreateOrConnectWithoutContentInput = {
+    where: ContentVersionWhereUniqueInput
+    create: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput>
+  }
+
+  export type ContentVersionCreateManyContentInputEnvelope = {
+    data: ContentVersionCreateManyContentInput | ContentVersionCreateManyContentInput[]
+    skipDuplicates?: boolean
   }
 
   export type CommentUpsertWithWhereUniqueWithoutContentInput = {
@@ -49396,6 +52486,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutContentInput = {
@@ -49441,6 +52532,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type ContentTemplateInstanceUpsertWithWhereUniqueWithoutContentInput = {
@@ -49482,6 +52574,153 @@ export namespace Prisma {
   export type CategoryUpdateManyWithWhereWithoutContentsInput = {
     where: CategoryScalarWhereInput
     data: XOR<CategoryUpdateManyMutationInput, CategoryUncheckedUpdateManyWithoutContentsInput>
+  }
+
+  export type ContentVersionUpsertWithWhereUniqueWithoutContentInput = {
+    where: ContentVersionWhereUniqueInput
+    update: XOR<ContentVersionUpdateWithoutContentInput, ContentVersionUncheckedUpdateWithoutContentInput>
+    create: XOR<ContentVersionCreateWithoutContentInput, ContentVersionUncheckedCreateWithoutContentInput>
+  }
+
+  export type ContentVersionUpdateWithWhereUniqueWithoutContentInput = {
+    where: ContentVersionWhereUniqueInput
+    data: XOR<ContentVersionUpdateWithoutContentInput, ContentVersionUncheckedUpdateWithoutContentInput>
+  }
+
+  export type ContentVersionUpdateManyWithWhereWithoutContentInput = {
+    where: ContentVersionScalarWhereInput
+    data: XOR<ContentVersionUpdateManyMutationInput, ContentVersionUncheckedUpdateManyWithoutContentInput>
+  }
+
+  export type ContentVersionScalarWhereInput = {
+    AND?: ContentVersionScalarWhereInput | ContentVersionScalarWhereInput[]
+    OR?: ContentVersionScalarWhereInput[]
+    NOT?: ContentVersionScalarWhereInput | ContentVersionScalarWhereInput[]
+    id?: IntFilter<"ContentVersion"> | number
+    content_id?: IntFilter<"ContentVersion"> | number
+    created_at?: DateTimeFilter<"ContentVersion"> | Date | string
+    blocks?: JsonFilter<"ContentVersion">
+    data?: JsonFilter<"ContentVersion">
+    title?: StringNullableFilter<"ContentVersion"> | string | null
+    description?: StringNullableFilter<"ContentVersion"> | string | null
+    slug?: StringFilter<"ContentVersion"> | string
+    featured?: BoolFilter<"ContentVersion"> | boolean
+    author_id?: IntNullableFilter<"ContentVersion"> | number | null
+    category_ids?: IntNullableListFilter<"ContentVersion">
+  }
+
+  export type ContentCreateWithoutVersionsInput = {
+    data: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    html: string
+    archive?: boolean
+    description?: string | null
+    draft?: boolean
+    slug: string
+    title?: string | null
+    comments_enabled?: boolean
+    featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
+    content_category?: ContentCreatecontent_categoryInput | string[]
+    comments?: CommentCreateNestedManyWithoutContentInput
+    author?: authorCreateNestedOneWithoutContentInput
+    collection: CollectionCreateNestedOneWithoutContentsInput
+    organization?: OrganizationCreateNestedOneWithoutContentInput
+    templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
+    content_categories?: CategoryCreateNestedManyWithoutContentsInput
+  }
+
+  export type ContentUncheckedCreateWithoutVersionsInput = {
+    id?: number
+    data: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    html: string
+    archive?: boolean
+    collection_id: number
+    description?: string | null
+    draft?: boolean
+    slug: string
+    title?: string | null
+    comments_enabled?: boolean
+    organization_id?: number | null
+    author_id?: number | null
+    featured?: boolean
+    published_at?: Date | string | null
+    scheduled_at?: Date | string | null
+    content_category?: ContentCreatecontent_categoryInput | string[]
+    comments?: CommentUncheckedCreateNestedManyWithoutContentInput
+    templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
+    content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+  }
+
+  export type ContentCreateOrConnectWithoutVersionsInput = {
+    where: ContentWhereUniqueInput
+    create: XOR<ContentCreateWithoutVersionsInput, ContentUncheckedCreateWithoutVersionsInput>
+  }
+
+  export type ContentUpsertWithoutVersionsInput = {
+    update: XOR<ContentUpdateWithoutVersionsInput, ContentUncheckedUpdateWithoutVersionsInput>
+    create: XOR<ContentCreateWithoutVersionsInput, ContentUncheckedCreateWithoutVersionsInput>
+    where?: ContentWhereInput
+  }
+
+  export type ContentUpdateToOneWithWhereWithoutVersionsInput = {
+    where?: ContentWhereInput
+    data: XOR<ContentUpdateWithoutVersionsInput, ContentUncheckedUpdateWithoutVersionsInput>
+  }
+
+  export type ContentUpdateWithoutVersionsInput = {
+    data?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    html?: StringFieldUpdateOperationsInput | string
+    archive?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    draft?: BoolFieldUpdateOperationsInput | boolean
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    comments_enabled?: BoolFieldUpdateOperationsInput | boolean
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    content_category?: ContentUpdatecontent_categoryInput | string[]
+    comments?: CommentUpdateManyWithoutContentNestedInput
+    author?: authorUpdateOneWithoutContentNestedInput
+    collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
+    organization?: OrganizationUpdateOneWithoutContentNestedInput
+    templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
+    content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+  }
+
+  export type ContentUncheckedUpdateWithoutVersionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    data?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    html?: StringFieldUpdateOperationsInput | string
+    archive?: BoolFieldUpdateOperationsInput | boolean
+    collection_id?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    draft?: BoolFieldUpdateOperationsInput | boolean
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    comments_enabled?: BoolFieldUpdateOperationsInput | boolean
+    organization_id?: NullableIntFieldUpdateOperationsInput | number | null
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scheduled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    content_category?: ContentUpdatecontent_categoryInput | string[]
+    comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
+    templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
+    content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
   }
 
   export type CollectionCreateWithoutForm_fieldsInput = {
@@ -49576,6 +52815,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutForm_fieldsInput = {
@@ -49621,6 +52861,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutForm_fieldsInput = {
@@ -49767,6 +53008,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutForm_fieldsInput = {
@@ -49812,6 +53054,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type structUpsertWithoutForm_fieldsInput = {
@@ -49871,6 +53114,7 @@ export namespace Prisma {
     organization?: OrganizationCreateNestedOneWithoutContentInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutAuthorInput = {
@@ -49895,6 +53139,7 @@ export namespace Prisma {
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutAuthorInput = {
@@ -50006,6 +53251,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutAuthorsInput = {
@@ -50051,6 +53297,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutAuthorsInput = {
@@ -50193,6 +53440,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutAuthorsInput = {
@@ -50238,6 +53486,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type authorCreateWithoutSocialsInput = {
@@ -50323,6 +53572,7 @@ export namespace Prisma {
     organization?: OrganizationCreateNestedOneWithoutContentInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutCommentsInput = {
@@ -50347,6 +53597,7 @@ export namespace Prisma {
     content_category?: ContentCreatecontent_categoryInput | string[]
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutCommentsInput = {
@@ -50396,6 +53647,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutCommentsInput = {
@@ -50441,6 +53693,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutCommentsInput = {
@@ -50553,6 +53806,7 @@ export namespace Prisma {
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutCommentsInput = {
@@ -50577,6 +53831,7 @@ export namespace Prisma {
     content_category?: ContentUpdatecontent_categoryInput | string[]
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type OrganizationUpsertWithoutCommentsInput = {
@@ -50632,6 +53887,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutCommentsInput = {
@@ -50677,6 +53933,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type CommentUpsertWithoutRepliesInput = {
@@ -50912,6 +54169,7 @@ export namespace Prisma {
     collection: CollectionCreateNestedOneWithoutContentsInput
     organization?: OrganizationCreateNestedOneWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutTemplateInstancesInput = {
@@ -50936,6 +54194,7 @@ export namespace Prisma {
     content_category?: ContentCreatecontent_categoryInput | string[]
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutTemplateInstancesInput = {
@@ -50997,6 +54256,7 @@ export namespace Prisma {
     collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutTemplateInstancesInput = {
@@ -51021,6 +54281,7 @@ export namespace Prisma {
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type TemplateInstanceUpsertWithoutContentInput = {
@@ -51440,6 +54701,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutUsersInput = {
@@ -51485,11 +54747,41 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutUsersInput = {
     where: OrganizationWhereUniqueInput
     create: XOR<OrganizationCreateWithoutUsersInput, OrganizationUncheckedCreateWithoutUsersInput>
+  }
+
+  export type redirectsCreateWithoutUserInput = {
+    from_address: string
+    to_address: string
+    status_code?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    organization: OrganizationCreateNestedOneWithoutRedirectsInput
+  }
+
+  export type redirectsUncheckedCreateWithoutUserInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    organization_id: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type redirectsCreateOrConnectWithoutUserInput = {
+    where: redirectsWhereUniqueInput
+    create: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput>
+  }
+
+  export type redirectsCreateManyUserInputEnvelope = {
+    data: redirectsCreateManyUserInput | redirectsCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserOrganizationUpsertWithWhereUniqueWithoutUserInput = {
@@ -51609,6 +54901,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutUsersInput = {
@@ -51654,6 +54947,37 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type redirectsUpsertWithWhereUniqueWithoutUserInput = {
+    where: redirectsWhereUniqueInput
+    update: XOR<redirectsUpdateWithoutUserInput, redirectsUncheckedUpdateWithoutUserInput>
+    create: XOR<redirectsCreateWithoutUserInput, redirectsUncheckedCreateWithoutUserInput>
+  }
+
+  export type redirectsUpdateWithWhereUniqueWithoutUserInput = {
+    where: redirectsWhereUniqueInput
+    data: XOR<redirectsUpdateWithoutUserInput, redirectsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type redirectsUpdateManyWithWhereWithoutUserInput = {
+    where: redirectsScalarWhereInput
+    data: XOR<redirectsUpdateManyMutationInput, redirectsUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type redirectsScalarWhereInput = {
+    AND?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
+    OR?: redirectsScalarWhereInput[]
+    NOT?: redirectsScalarWhereInput | redirectsScalarWhereInput[]
+    id?: IntFilter<"redirects"> | number
+    from_address?: StringFilter<"redirects"> | string
+    to_address?: StringFilter<"redirects"> | string
+    status_code?: IntFilter<"redirects"> | number
+    organization_id?: IntFilter<"redirects"> | number
+    user_id?: IntNullableFilter<"redirects"> | number | null
+    created_at?: DateTimeFilter<"redirects"> | Date | string
+    updated_at?: DateTimeFilter<"redirects"> | Date | string
   }
 
   export type CategoryCreateWithoutOrganizationInput = {
@@ -51847,6 +55171,7 @@ export namespace Prisma {
     collection: CollectionCreateNestedOneWithoutContentsInput
     templateInstances?: ContentTemplateInstanceCreateNestedManyWithoutContentInput
     content_categories?: CategoryCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionCreateNestedManyWithoutContentInput
   }
 
   export type ContentUncheckedCreateWithoutOrganizationInput = {
@@ -51871,6 +55196,7 @@ export namespace Prisma {
     comments?: CommentUncheckedCreateNestedManyWithoutContentInput
     templateInstances?: ContentTemplateInstanceUncheckedCreateNestedManyWithoutContentInput
     content_categories?: CategoryUncheckedCreateNestedManyWithoutContentsInput
+    versions?: ContentVersionUncheckedCreateNestedManyWithoutContentInput
   }
 
   export type ContentCreateOrConnectWithoutOrganizationInput = {
@@ -52186,6 +55512,7 @@ export namespace Prisma {
     role?: string
     organizations?: UserOrganizationCreateNestedManyWithoutUserInput
     media?: MediaCreateNestedOneWithoutUsersInput
+    redirects?: redirectsCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutOrganizationInput = {
@@ -52199,6 +55526,7 @@ export namespace Prisma {
     role?: string
     media_id?: number | null
     organizations?: UserOrganizationUncheckedCreateNestedManyWithoutUserInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutOrganizationInput = {
@@ -52425,6 +55753,35 @@ export namespace Prisma {
 
   export type struct_set_instanceCreateManyOrganizationInputEnvelope = {
     data: struct_set_instanceCreateManyOrganizationInput | struct_set_instanceCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type redirectsCreateWithoutOrganizationInput = {
+    from_address: string
+    to_address: string
+    status_code?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    user?: UsersCreateNestedOneWithoutRedirectsInput
+  }
+
+  export type redirectsUncheckedCreateWithoutOrganizationInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    user_id?: number | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type redirectsCreateOrConnectWithoutOrganizationInput = {
+    where: redirectsWhereUniqueInput
+    create: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type redirectsCreateManyOrganizationInputEnvelope = {
+    data: redirectsCreateManyOrganizationInput | redirectsCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -53047,6 +56404,22 @@ export namespace Prisma {
     key?: StringFilter<"struct_set_instance"> | string
   }
 
+  export type redirectsUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: redirectsWhereUniqueInput
+    update: XOR<redirectsUpdateWithoutOrganizationInput, redirectsUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<redirectsCreateWithoutOrganizationInput, redirectsUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type redirectsUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: redirectsWhereUniqueInput
+    data: XOR<redirectsUpdateWithoutOrganizationInput, redirectsUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type redirectsUpdateManyWithWhereWithoutOrganizationInput = {
+    where: redirectsScalarWhereInput
+    data: XOR<redirectsUpdateManyMutationInput, redirectsUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
   export type MediaCreateWithoutOrg_logoInput = {
     url: string
     alt_text?: string
@@ -53121,6 +56494,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutOrg_detailsInput = {
@@ -53166,6 +56540,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutOrg_detailsInput = {
@@ -53264,6 +56639,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutOrg_detailsInput = {
@@ -53309,6 +56685,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutUsersOrganizationsInput = {
@@ -53353,6 +56730,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutUsersOrganizationsInput = {
@@ -53398,6 +56776,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutUsersOrganizationsInput = {
@@ -53415,6 +56794,7 @@ export namespace Prisma {
     role?: string
     media?: MediaCreateNestedOneWithoutUsersInput
     organization: OrganizationCreateNestedOneWithoutUsersInput
+    redirects?: redirectsCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutOrganizationsInput = {
@@ -53428,6 +56808,7 @@ export namespace Prisma {
     updated_at?: Date | string
     role?: string
     media_id?: number | null
+    redirects?: redirectsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutOrganizationsInput = {
@@ -53488,6 +56869,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutUsersOrganizationsInput = {
@@ -53533,6 +56915,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UsersUpsertWithoutOrganizationsInput = {
@@ -53556,6 +56939,7 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     media?: MediaUpdateOneWithoutUsersNestedInput
     organization?: OrganizationUpdateOneRequiredWithoutUsersNestedInput
+    redirects?: redirectsUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutOrganizationsInput = {
@@ -53569,6 +56953,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     role?: StringFieldUpdateOperationsInput | string
     media_id?: NullableIntFieldUpdateOperationsInput | number | null
+    redirects?: redirectsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrganizationCreateWithoutPagesInput = {
@@ -53613,6 +56998,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutPagesInput = {
@@ -53658,6 +57044,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutPagesInput = {
@@ -53718,6 +57105,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutPagesInput = {
@@ -53763,6 +57151,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutInvoicesInput = {
@@ -53807,6 +57196,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutInvoicesInput = {
@@ -53852,6 +57242,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutInvoicesInput = {
@@ -53912,6 +57303,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
@@ -53957,6 +57349,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutSubscriptionInput = {
@@ -54001,6 +57394,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
@@ -54046,6 +57440,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutSubscriptionInput = {
@@ -54106,6 +57501,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
@@ -54151,6 +57547,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutMessagesInput = {
@@ -54195,6 +57592,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutMessagesInput = {
@@ -54240,6 +57638,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutMessagesInput = {
@@ -54300,6 +57699,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutMessagesInput = {
@@ -54345,6 +57745,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type RunCreateWithoutThreadInput = {
@@ -54433,6 +57834,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutThreadsInput = {
@@ -54478,6 +57880,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutThreadsInput = {
@@ -54601,6 +58004,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutThreadsInput = {
@@ -54646,6 +58050,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type ThreadMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -55007,6 +58412,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutImage_billingInput = {
@@ -55052,6 +58458,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutImage_billingInput = {
@@ -55112,6 +58519,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutImage_billingInput = {
@@ -55157,6 +58565,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutAssistant_usageInput = {
@@ -55201,6 +58610,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutAssistant_usageInput = {
@@ -55246,6 +58656,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutAssistant_usageInput = {
@@ -55345,6 +58756,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutAssistant_usageInput = {
@@ -55390,6 +58802,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type RunUpsertWithoutUsageInput = {
@@ -55479,6 +58892,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutCompletiong_usageInput = {
@@ -55524,6 +58938,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutCompletiong_usageInput = {
@@ -55584,6 +58999,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutCompletiong_usageInput = {
@@ -55629,6 +59045,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type LinkPageCreateWithoutMediaInput = {
@@ -55702,6 +59119,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutMediaInput = {
@@ -55747,6 +59165,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutMediaInput = {
@@ -55764,6 +59183,7 @@ export namespace Prisma {
     role?: string
     organizations?: UserOrganizationCreateNestedManyWithoutUserInput
     organization: OrganizationCreateNestedOneWithoutUsersInput
+    redirects?: redirectsCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutMediaInput = {
@@ -55777,6 +59197,7 @@ export namespace Prisma {
     updated_at?: Date | string
     role?: string
     organizations?: UserOrganizationUncheckedCreateNestedManyWithoutUserInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutMediaInput = {
@@ -55968,6 +59389,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutMediaInput = {
@@ -56013,6 +59435,7 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UsersUpsertWithWhereUniqueWithoutMediaInput = {
@@ -56185,6 +59608,7 @@ export namespace Prisma {
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutLink_pagesInput = {
@@ -56230,6 +59654,7 @@ export namespace Prisma {
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutLink_pagesInput = {
@@ -56328,6 +59753,7 @@ export namespace Prisma {
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutLink_pagesInput = {
@@ -56373,6 +59799,275 @@ export namespace Prisma {
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationCreateWithoutRedirectsInput = {
+    company_name: string
+    address?: string | null
+    country?: string | null
+    phone: string
+    email: string
+    company_description: string
+    domain?: string | null
+    logo?: string | null
+    token: string
+    stripe_customer_id?: string | null
+    stripe_price_id?: string
+    stripe_is_subscribed?: boolean
+    ai_subscription_id?: string | null
+    notify_by_email?: boolean
+    notify_by_sms?: boolean
+    slack_webhook_url?: string | null
+    city?: string | null
+    postal_code?: string | null
+    state?: string | null
+    street_address?: string | null
+    categories?: CategoryCreateNestedManyWithoutOrganizationInput
+    collections?: CollectionCreateNestedManyWithoutOrganizationInput
+    comments?: CommentCreateNestedManyWithoutOrganizationInput
+    completiong_usage?: CompletionUsageCreateNestedManyWithoutOrganizationInput
+    content?: ContentCreateNestedManyWithoutOrganizationInput
+    image_billing?: ImageGenerationBillingCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    link_pages?: LinkPageCreateNestedManyWithoutOrganizationInput
+    media?: MediaCreateNestedManyWithoutOrganizationInput
+    messages?: MessagesCreateNestedManyWithoutOrganizationInput
+    pages?: PageCreateNestedManyWithoutOrganizationInput
+    subscription?: SubscriptionCreateNestedManyWithoutOrganizationInput
+    threads?: ThreadCreateNestedManyWithoutOrganizationInput
+    assistant_usage?: UsageCreateNestedManyWithoutOrganizationInput
+    usersOrganizations?: UserOrganizationCreateNestedManyWithoutOrganizationInput
+    users?: UsersCreateNestedManyWithoutOrganizationInput
+    authors?: authorCreateNestedManyWithoutOrganizationInput
+    form_fields?: form_fieldCreateNestedManyWithoutOrganizationInput
+    org_details?: org_detailsCreateNestedOneWithoutOrganizationInput
+    structs?: structCreateNestedManyWithoutOrganizationInput
+    struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
+    struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutRedirectsInput = {
+    id?: number
+    company_name: string
+    address?: string | null
+    country?: string | null
+    phone: string
+    email: string
+    company_description: string
+    domain?: string | null
+    logo?: string | null
+    token: string
+    stripe_customer_id?: string | null
+    stripe_price_id?: string
+    stripe_is_subscribed?: boolean
+    ai_subscription_id?: string | null
+    notify_by_email?: boolean
+    notify_by_sms?: boolean
+    slack_webhook_url?: string | null
+    city?: string | null
+    postal_code?: string | null
+    state?: string | null
+    street_address?: string | null
+    categories?: CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+    collections?: CollectionUncheckedCreateNestedManyWithoutOrganizationInput
+    comments?: CommentUncheckedCreateNestedManyWithoutOrganizationInput
+    completiong_usage?: CompletionUsageUncheckedCreateNestedManyWithoutOrganizationInput
+    content?: ContentUncheckedCreateNestedManyWithoutOrganizationInput
+    image_billing?: ImageGenerationBillingUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    link_pages?: LinkPageUncheckedCreateNestedManyWithoutOrganizationInput
+    media?: MediaUncheckedCreateNestedManyWithoutOrganizationInput
+    messages?: MessagesUncheckedCreateNestedManyWithoutOrganizationInput
+    pages?: PageUncheckedCreateNestedManyWithoutOrganizationInput
+    subscription?: SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
+    threads?: ThreadUncheckedCreateNestedManyWithoutOrganizationInput
+    assistant_usage?: UsageUncheckedCreateNestedManyWithoutOrganizationInput
+    usersOrganizations?: UserOrganizationUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UsersUncheckedCreateNestedManyWithoutOrganizationInput
+    authors?: authorUncheckedCreateNestedManyWithoutOrganizationInput
+    form_fields?: form_fieldUncheckedCreateNestedManyWithoutOrganizationInput
+    org_details?: org_detailsUncheckedCreateNestedOneWithoutOrganizationInput
+    structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
+    struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
+    struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutRedirectsInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutRedirectsInput, OrganizationUncheckedCreateWithoutRedirectsInput>
+  }
+
+  export type UsersCreateWithoutRedirectsInput = {
+    email: string
+    username: string
+    password: string
+    security_pin?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    role?: string
+    organizations?: UserOrganizationCreateNestedManyWithoutUserInput
+    media?: MediaCreateNestedOneWithoutUsersInput
+    organization: OrganizationCreateNestedOneWithoutUsersInput
+  }
+
+  export type UsersUncheckedCreateWithoutRedirectsInput = {
+    id?: number
+    email: string
+    username: string
+    password: string
+    security_pin?: string | null
+    created_at?: Date | string
+    organization_id: number
+    updated_at?: Date | string
+    role?: string
+    media_id?: number | null
+    organizations?: UserOrganizationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UsersCreateOrConnectWithoutRedirectsInput = {
+    where: UsersWhereUniqueInput
+    create: XOR<UsersCreateWithoutRedirectsInput, UsersUncheckedCreateWithoutRedirectsInput>
+  }
+
+  export type OrganizationUpsertWithoutRedirectsInput = {
+    update: XOR<OrganizationUpdateWithoutRedirectsInput, OrganizationUncheckedUpdateWithoutRedirectsInput>
+    create: XOR<OrganizationCreateWithoutRedirectsInput, OrganizationUncheckedCreateWithoutRedirectsInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutRedirectsInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutRedirectsInput, OrganizationUncheckedUpdateWithoutRedirectsInput>
+  }
+
+  export type OrganizationUpdateWithoutRedirectsInput = {
+    company_name?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    company_description?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    token?: StringFieldUpdateOperationsInput | string
+    stripe_customer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_price_id?: StringFieldUpdateOperationsInput | string
+    stripe_is_subscribed?: BoolFieldUpdateOperationsInput | boolean
+    ai_subscription_id?: NullableStringFieldUpdateOperationsInput | string | null
+    notify_by_email?: BoolFieldUpdateOperationsInput | boolean
+    notify_by_sms?: BoolFieldUpdateOperationsInput | boolean
+    slack_webhook_url?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postal_code?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    street_address?: NullableStringFieldUpdateOperationsInput | string | null
+    categories?: CategoryUpdateManyWithoutOrganizationNestedInput
+    collections?: CollectionUpdateManyWithoutOrganizationNestedInput
+    comments?: CommentUpdateManyWithoutOrganizationNestedInput
+    completiong_usage?: CompletionUsageUpdateManyWithoutOrganizationNestedInput
+    content?: ContentUpdateManyWithoutOrganizationNestedInput
+    image_billing?: ImageGenerationBillingUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    link_pages?: LinkPageUpdateManyWithoutOrganizationNestedInput
+    media?: MediaUpdateManyWithoutOrganizationNestedInput
+    messages?: MessagesUpdateManyWithoutOrganizationNestedInput
+    pages?: PageUpdateManyWithoutOrganizationNestedInput
+    subscription?: SubscriptionUpdateManyWithoutOrganizationNestedInput
+    threads?: ThreadUpdateManyWithoutOrganizationNestedInput
+    assistant_usage?: UsageUpdateManyWithoutOrganizationNestedInput
+    usersOrganizations?: UserOrganizationUpdateManyWithoutOrganizationNestedInput
+    users?: UsersUpdateManyWithoutOrganizationNestedInput
+    authors?: authorUpdateManyWithoutOrganizationNestedInput
+    form_fields?: form_fieldUpdateManyWithoutOrganizationNestedInput
+    org_details?: org_detailsUpdateOneWithoutOrganizationNestedInput
+    structs?: structUpdateManyWithoutOrganizationNestedInput
+    struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
+    struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutRedirectsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    company_name?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    company_description?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    token?: StringFieldUpdateOperationsInput | string
+    stripe_customer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_price_id?: StringFieldUpdateOperationsInput | string
+    stripe_is_subscribed?: BoolFieldUpdateOperationsInput | boolean
+    ai_subscription_id?: NullableStringFieldUpdateOperationsInput | string | null
+    notify_by_email?: BoolFieldUpdateOperationsInput | boolean
+    notify_by_sms?: BoolFieldUpdateOperationsInput | boolean
+    slack_webhook_url?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postal_code?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    street_address?: NullableStringFieldUpdateOperationsInput | string | null
+    categories?: CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    collections?: CollectionUncheckedUpdateManyWithoutOrganizationNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutOrganizationNestedInput
+    completiong_usage?: CompletionUsageUncheckedUpdateManyWithoutOrganizationNestedInput
+    content?: ContentUncheckedUpdateManyWithoutOrganizationNestedInput
+    image_billing?: ImageGenerationBillingUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    link_pages?: LinkPageUncheckedUpdateManyWithoutOrganizationNestedInput
+    media?: MediaUncheckedUpdateManyWithoutOrganizationNestedInput
+    messages?: MessagesUncheckedUpdateManyWithoutOrganizationNestedInput
+    pages?: PageUncheckedUpdateManyWithoutOrganizationNestedInput
+    subscription?: SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
+    threads?: ThreadUncheckedUpdateManyWithoutOrganizationNestedInput
+    assistant_usage?: UsageUncheckedUpdateManyWithoutOrganizationNestedInput
+    usersOrganizations?: UserOrganizationUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UsersUncheckedUpdateManyWithoutOrganizationNestedInput
+    authors?: authorUncheckedUpdateManyWithoutOrganizationNestedInput
+    form_fields?: form_fieldUncheckedUpdateManyWithoutOrganizationNestedInput
+    org_details?: org_detailsUncheckedUpdateOneWithoutOrganizationNestedInput
+    structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
+    struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
+    struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type UsersUpsertWithoutRedirectsInput = {
+    update: XOR<UsersUpdateWithoutRedirectsInput, UsersUncheckedUpdateWithoutRedirectsInput>
+    create: XOR<UsersCreateWithoutRedirectsInput, UsersUncheckedCreateWithoutRedirectsInput>
+    where?: UsersWhereInput
+  }
+
+  export type UsersUpdateToOneWithWhereWithoutRedirectsInput = {
+    where?: UsersWhereInput
+    data: XOR<UsersUpdateWithoutRedirectsInput, UsersUncheckedUpdateWithoutRedirectsInput>
+  }
+
+  export type UsersUpdateWithoutRedirectsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    security_pin?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: StringFieldUpdateOperationsInput | string
+    organizations?: UserOrganizationUpdateManyWithoutUserNestedInput
+    media?: MediaUpdateOneWithoutUsersNestedInput
+    organization?: OrganizationUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UsersUncheckedUpdateWithoutRedirectsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    security_pin?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization_id?: IntFieldUpdateOperationsInput | number
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: StringFieldUpdateOperationsInput | string
+    media_id?: NullableIntFieldUpdateOperationsInput | number | null
+    organizations?: UserOrganizationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type form_fieldCreateWithoutStructInput = {
@@ -56496,6 +60191,7 @@ export namespace Prisma {
     org_details?: org_detailsCreateNestedOneWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutStructsInput = {
@@ -56541,6 +60237,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedCreateNestedOneWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutStructsInput = {
@@ -56684,6 +60381,7 @@ export namespace Prisma {
     org_details?: org_detailsUpdateOneWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutStructsInput = {
@@ -56729,6 +60427,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedUpdateOneWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type struct_set_instanceUpsertWithWhereUniqueWithoutStructInput = {
@@ -56789,6 +60488,7 @@ export namespace Prisma {
     org_details?: org_detailsCreateNestedOneWithoutOrganizationInput
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutStruct_setsInput = {
@@ -56834,6 +60534,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedCreateNestedOneWithoutOrganizationInput
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_set_instances?: struct_set_instanceUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutStruct_setsInput = {
@@ -56923,6 +60624,7 @@ export namespace Prisma {
     org_details?: org_detailsUpdateOneWithoutOrganizationNestedInput
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutStruct_setsInput = {
@@ -56968,6 +60670,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedUpdateOneWithoutOrganizationNestedInput
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_set_instances?: struct_set_instanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type struct_set_instanceUpsertWithWhereUniqueWithoutStruct_setInput = {
@@ -57028,6 +60731,7 @@ export namespace Prisma {
     org_details?: org_detailsCreateNestedOneWithoutOrganizationInput
     structs?: structCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutStruct_set_instancesInput = {
@@ -57073,6 +60777,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedCreateNestedOneWithoutOrganizationInput
     structs?: structUncheckedCreateNestedManyWithoutOrganizationInput
     struct_sets?: struct_setUncheckedCreateNestedManyWithoutOrganizationInput
+    redirects?: redirectsUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutStruct_set_instancesInput = {
@@ -57189,6 +60894,7 @@ export namespace Prisma {
     org_details?: org_detailsUpdateOneWithoutOrganizationNestedInput
     structs?: structUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutStruct_set_instancesInput = {
@@ -57234,6 +60940,7 @@ export namespace Prisma {
     org_details?: org_detailsUncheckedUpdateOneWithoutOrganizationNestedInput
     structs?: structUncheckedUpdateManyWithoutOrganizationNestedInput
     struct_sets?: struct_setUncheckedUpdateManyWithoutOrganizationNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type structUpsertWithoutStruct_set_instancesInput = {
@@ -57438,6 +61145,7 @@ export namespace Prisma {
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutCollectionInput = {
@@ -57462,6 +61170,7 @@ export namespace Prisma {
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateManyWithoutCollectionInput = {
@@ -57673,6 +61382,7 @@ export namespace Prisma {
     collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutContent_categoriesInput = {
@@ -57697,6 +61407,7 @@ export namespace Prisma {
     content_category?: ContentUpdatecontent_categoryInput | string[]
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateManyWithoutContent_categoriesInput = {
@@ -57738,6 +61449,19 @@ export namespace Prisma {
   export type ContentTemplateInstanceCreateManyContentInput = {
     id?: number
     template_instance_id: number
+  }
+
+  export type ContentVersionCreateManyContentInput = {
+    id?: number
+    created_at?: Date | string
+    blocks: JsonNullValueInput | InputJsonValue
+    data: JsonNullValueInput | InputJsonValue
+    title?: string | null
+    description?: string | null
+    slug: string
+    featured: boolean
+    author_id?: number | null
+    category_ids?: ContentVersionCreatecategory_idsInput | number[]
   }
 
   export type CommentUpdateWithoutContentInput = {
@@ -57840,6 +61564,44 @@ export namespace Prisma {
     short_name?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ContentVersionUpdateWithoutContentInput = {
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUncheckedUpdateWithoutContentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+  }
+
+  export type ContentVersionUncheckedUpdateManyWithoutContentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocks?: JsonNullValueInput | InputJsonValue
+    data?: JsonNullValueInput | InputJsonValue
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    category_ids?: ContentVersionUpdatecategory_idsInput | number[]
+  }
+
   export type ContentCreateManyAuthorInput = {
     id?: number
     data: JsonNullValueInput | InputJsonValue
@@ -57890,6 +61652,7 @@ export namespace Prisma {
     organization?: OrganizationUpdateOneWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutAuthorInput = {
@@ -57914,6 +61677,7 @@ export namespace Prisma {
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateManyWithoutAuthorInput = {
@@ -58118,6 +61882,16 @@ export namespace Prisma {
     created_at?: Date | string
   }
 
+  export type redirectsCreateManyUserInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    organization_id: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
   export type UserOrganizationUpdateWithoutUserInput = {
     role?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58134,6 +61908,35 @@ export namespace Prisma {
     organization_id?: IntFieldUpdateOperationsInput | number
     role?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type redirectsUpdateWithoutUserInput = {
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutRedirectsNestedInput
+  }
+
+  export type redirectsUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    organization_id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type redirectsUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    organization_id?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CategoryCreateManyOrganizationInput = {
@@ -58380,6 +62183,16 @@ export namespace Prisma {
     key: string
   }
 
+  export type redirectsCreateManyOrganizationInput = {
+    id?: number
+    from_address: string
+    to_address: string
+    status_code?: number
+    user_id?: number | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
   export type CategoryUpdateWithoutOrganizationInput = {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -58590,6 +62403,7 @@ export namespace Prisma {
     collection?: CollectionUpdateOneRequiredWithoutContentsNestedInput
     templateInstances?: ContentTemplateInstanceUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateWithoutOrganizationInput = {
@@ -58614,6 +62428,7 @@ export namespace Prisma {
     comments?: CommentUncheckedUpdateManyWithoutContentNestedInput
     templateInstances?: ContentTemplateInstanceUncheckedUpdateManyWithoutContentNestedInput
     content_categories?: CategoryUncheckedUpdateManyWithoutContentsNestedInput
+    versions?: ContentVersionUncheckedUpdateManyWithoutContentNestedInput
   }
 
   export type ContentUncheckedUpdateManyWithoutOrganizationInput = {
@@ -58932,6 +62747,7 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     organizations?: UserOrganizationUpdateManyWithoutUserNestedInput
     media?: MediaUpdateOneWithoutUsersNestedInput
+    redirects?: redirectsUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutOrganizationInput = {
@@ -58945,6 +62761,7 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     media_id?: NullableIntFieldUpdateOperationsInput | number | null
     organizations?: UserOrganizationUncheckedUpdateManyWithoutUserNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateManyWithoutOrganizationInput = {
@@ -59142,6 +62959,35 @@ export namespace Prisma {
     struct_set_id?: IntFieldUpdateOperationsInput | number
     struct_id?: IntFieldUpdateOperationsInput | number
     key?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type redirectsUpdateWithoutOrganizationInput = {
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UsersUpdateOneWithoutRedirectsNestedInput
+  }
+
+  export type redirectsUncheckedUpdateWithoutOrganizationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type redirectsUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    from_address?: StringFieldUpdateOperationsInput | string
+    to_address?: StringFieldUpdateOperationsInput | string
+    status_code?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RunCreateManyThreadInput = {
@@ -59362,6 +63208,7 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     organizations?: UserOrganizationUpdateManyWithoutUserNestedInput
     organization?: OrganizationUpdateOneRequiredWithoutUsersNestedInput
+    redirects?: redirectsUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutMediaInput = {
@@ -59375,6 +63222,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     role?: StringFieldUpdateOperationsInput | string
     organizations?: UserOrganizationUncheckedUpdateManyWithoutUserNestedInput
+    redirects?: redirectsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateManyWithoutMediaInput = {
@@ -59685,6 +63533,10 @@ export namespace Prisma {
      */
     export type ContentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ContentDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use ContentVersionDefaultArgs instead
+     */
+    export type ContentVersionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ContentVersionDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use form_fieldDefaultArgs instead
      */
     export type form_fieldArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = form_fieldDefaultArgs<ExtArgs>
@@ -59780,6 +63632,10 @@ export namespace Prisma {
      * @deprecated Use LinkPageDefaultArgs instead
      */
     export type LinkPageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LinkPageDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use redirectsDefaultArgs instead
+     */
+    export type redirectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = redirectsDefaultArgs<ExtArgs>
     /**
      * @deprecated Use structDefaultArgs instead
      */

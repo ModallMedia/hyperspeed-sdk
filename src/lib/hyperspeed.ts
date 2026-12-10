@@ -13,6 +13,7 @@ import {
   CommentsV3,
   ContentV3,
   LinksV3,
+  RedirectsV3,
 } from "./v3/v3";
 
 interface HyperspeedConfig {
@@ -61,11 +62,13 @@ export class HyperspeedV3 {
   authors: AuthorsV3;
   categories: CategoriesV3;
   links: LinksV3;
+  redirects: RedirectsV3;
 
   constructor(config: HyperspeedConfig) {
     this.api_key = config.api_key;
     this.organization = config.organization;
     this.links = new LinksV3(this.api_key, this.organization);
+    this.redirects = new RedirectsV3(this.api_key, this.organization);
     this.collections = new CollectionsV3(this.api_key, this.organization);
     this.authors = new AuthorsV3(this.api_key, this.organization);
     this.content = new ContentV3(this.api_key, this.organization);

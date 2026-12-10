@@ -195,3 +195,27 @@ export class CommentsV3 {
 		return response.data;
 	}
 }
+
+export class RedirectsV3 {
+	private api_key: string;
+	private organization: number;
+	private axiosInstance: AxiosInstance;
+	constructor(api_key: string, organization: number) {
+		this.api_key = api_key;
+		this.organization = organization;
+		this.axiosInstance = axios.create({
+			baseURL: url + "/redirects",
+			headers: {
+				Authorization: `Bearer ${this.api_key}`,
+				"Organization-Id": this.organization.toString(),
+				"Content-Type": "application/json",
+			},
+		});
+	}
+	async findMany<T extends Prisma.redirectsFindManyArgs>(
+		props: T,
+	): Promise<SerializeDates<Prisma.redirectsGetPayload<T>>[]> {
+		const response = await this.axiosInstance.post(`/find-many`, props);
+		return response.data;
+	}
+}

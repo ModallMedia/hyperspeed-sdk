@@ -1,4 +1,4 @@
-# Hyperspeed SDK `V1.5.0`
+# Hyperspeed SDK `V1.5.1`
 
 Javascript client library for the Hyperspeed API.
 
@@ -249,6 +249,17 @@ async function listRandomContent() {
 ```
 
 ---
+
+## Redirects
+
+### List All Redirects
+
+Available on the default (V3) client. `status_code` is `307` (temporary) or `308` (permanent).
+
+```typescript
+const redirects = await hyperspeed.redirects.findMany({});
+// [{ from_address: "/old-page", to_address: "/new-page", status_code: 308, ... }]
+```
 
 ## Messages
 
