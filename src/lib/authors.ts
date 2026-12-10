@@ -4,7 +4,7 @@ import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import {
   HyperspeedContentPagination,
   HyperspeedDataImage,
-} from "../types/common";
+} from "../types/common.js";
 
 const url = "https://hyperspeedcms.com/api/v2";
 

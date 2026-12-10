@@ -1,11 +1,11 @@
 // src/hyperspeed.ts
 
-import { Authors } from "./authors";
-import { Collections } from "./collection";
-import { Comment } from "./comments";
-import { Contents } from "./content";
-import { Messages } from "./messages";
-import { Posts } from "./post";
+import { Authors } from "./authors.js";
+import { Collections } from "./collection.js";
+import { Comment } from "./comments.js";
+import { Contents } from "./content.js";
+import { Messages } from "./messages.js";
+import { Posts } from "./post.js";
 import {
   AuthorsV3,
   CategoriesV3,
@@ -14,7 +14,7 @@ import {
   ContentV3,
   LinksV3,
   RedirectsV3,
-} from "./v3/v3";
+} from "./v3/v3.js";
 
 interface HyperspeedConfig {
   organization: number;

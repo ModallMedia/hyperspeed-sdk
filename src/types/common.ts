@@ -1,4 +1,4 @@
-import { AuthorItem } from "../lib/authors";
+import { AuthorItem } from "../lib/authors.js";
 
 export type HyperspeedDataImage = {
   url: string;

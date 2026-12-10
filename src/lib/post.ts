@@ -1,7 +1,7 @@
 // src/content.ts
 
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
-import { HyperspeedContentSingle } from "../types/common";
+import { HyperspeedContentSingle } from "../types/common.js";
 
 const url = "https://hyperspeedcms.com/api/v2";
 

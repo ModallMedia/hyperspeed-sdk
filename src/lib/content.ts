@@ -7,7 +7,7 @@ import {
   HyperspeedContentSingle,
   HyperspeedCategoryContentPagination,
   Category,
-} from "../types/common";
+} from "../types/common.js";
 
 const url = "https://hyperspeedcms.com/api/v2";
 

@@ -1,7 +1,7 @@
 // src/collections.ts
 
 import axios, { AxiosInstance } from "axios";
-import { HyperspeedCollection } from "../types/common";
+import { HyperspeedCollection } from "../types/common.js";
 
 const url = "https://hyperspeedcms.com/api/v2";
 

@@ -1,5 +1,5 @@
 // src/collections.ts
-import { Prisma } from "../prisma-types";
+import { Prisma } from "../prisma-types/index.js";
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 const url = "https://hyperspeedcms.com/api/v3";
 
